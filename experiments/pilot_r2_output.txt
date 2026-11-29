@@ -1,0 +1,46 @@
+node acc {'a1': np.float64(55.3), 'a3': np.float64(63.0), 'v6': np.float64(65.7), 'v9': np.float64(66.7), 'v12': np.float64(66.7), 'd1': np.float64(63.7), 'd2': np.float64(61.7)}
+debate r1: final-round plurality 63.7  pooled all rounds 65.7  pooled last two 65.7
+debate r2: final-round plurality 61.7  pooled all rounds 65.7  pooled last two 63.3
+a3 state agree=0 chg=0 n= 27 acc a3=0.22 v6=0.48 v9=0.52 v12=0.56 d1=0.37 d2=0.30
+== gsm8k n=300  round plurality acc: [0.883 0.897 0.893]  SC@k: [0.867 0.883 0.9   0.903 0.907]  unanimity rate by round: [0.813 0.893 0.92 ]
+B=4 [acc%/calls] single:86.7/1.00  sc:88.3/3.80  ac:89.7/2.88  esc:89.0/2.79  debate:88.3/3.00  unanimity:89.7/3.56  down:88.3/3.18  ours:88.3/3.14  ours_bud:88.7/3.53  ours_pool:89.0/3.09  ours_shr:88.0/3.36  ours_pool_bud:89.0/3.13  ours_pool_shr:89.0/3.17  ours_shr_bud:88.7/3.94  ours_pool_shr_bud:89.0/3.28  myopic:88.3/2.82  ours_debate:88.3/2.95  ours_vote:89.7/2.52  debate_pool:88.3/3.00  best_base:87.3/3.58  best=['unanimity', 'unanimity', 'ac', 'sc', 'sc']
+B=6 [acc%/calls] single:86.7/1.00  sc:90.3/5.00  ac:90.7/4.24  esc:91.0/4.28  debate:88.3/5.40  unanimity:89.7/3.56  down:88.0/4.22  ours:88.7/3.20  ours_bud:89.7/4.13  ours_pool:89.3/3.78  ours_shr:88.0/3.38  ours_pool_bud:90.0/4.59  ours_pool_shr:90.0/4.02  ours_shr_bud:89.0/4.06  ours_pool_shr_bud:90.7/4.68  myopic:88.3/3.53  ours_debate:88.3/2.95  ours_vote:90.3/3.93  debate_pool:91.0/6.00  best_base:90.0/4.36  best=['esc', 'esc', 'esc', 'sc', 'ac']
+== arc n=300  round plurality acc: [0.803 0.8   0.797]  SC@k: [0.737 0.803 0.8   0.807 0.813]  unanimity rate by round: [0.673 0.777 0.78 ]
+B=4 [acc%/calls] single:73.7/1.00  sc:80.3/3.00  ac:80.7/2.75  esc:80.7/2.80  debate:80.3/3.00  unanimity:47.7/nan  down:80.0/3.43  ours:78.3/3.23  ours_bud:78.3/3.25  ours_pool:79.7/3.21  ours_shr:78.7/3.13  ours_pool_bud:79.7/3.36  ours_pool_shr:77.3/3.05  ours_shr_bud:78.3/3.16  ours_pool_shr_bud:77.0/3.20  myopic:77.3/3.19  ours_debate:78.7/3.21  ours_vote:77.7/3.12  debate_pool:80.3/3.00  best_base:79.3/3.06  best=['ac', 'ac', 'unanimity', 'esc', 'sc']
+B=6 [acc%/calls] single:73.7/1.00  sc:80.0/3.40  ac:81.0/5.50  esc:80.3/3.23  debate:80.3/3.00  unanimity:80.7/3.98  down:79.0/4.78  ours:79.7/4.24  ours_bud:80.0/4.34  ours_pool:81.0/4.78  ours_shr:80.3/4.37  ours_pool_bud:81.0/4.87  ours_pool_shr:79.7/4.77  ours_shr_bud:80.3/4.43  ours_pool_shr_bud:79.3/4.83  myopic:79.0/4.26  ours_debate:80.0/4.22  ours_vote:78.7/4.74  debate_pool:82.0/6.00  best_base:79.7/5.33  best=['ac', 'ac', 'down', 'ac', 'ac']
+== mmlu n=300  round plurality acc: [0.63  0.637 0.617]  SC@k: [0.553 0.63  0.657 0.667 0.667]  unanimity rate by round: [0.55  0.68  0.673]
+B=4 [acc%/calls] single:55.3/1.00  sc:62.7/3.60  ac:66.7/3.47  esc:67.0/3.80  debate:63.0/3.00  unanimity:0.0/nan  down:62.3/4.00  ours:61.7/3.12  ours_bud:62.3/3.20  ours_pool:61.7/2.73  ours_shr:62.0/3.15  ours_pool_bud:61.7/2.97  ours_pool_shr:62.0/2.94  ours_shr_bud:62.7/3.24  ours_pool_shr_bud:62.0/3.01  myopic:59.7/3.14  ours_debate:62.0/3.14  ours_vote:61.7/2.93  debate_pool:63.0/3.00  best_base:66.3/3.73  best=['esc', 'esc', 'ac', 'esc', 'esc']
+B=6 [acc%/calls] single:55.3/1.00  sc:65.7/6.00  ac:67.3/5.44  esc:66.3/4.74  debate:62.7/5.40  unanimity:63.3/4.50  down:63.3/5.68  ours:65.3/4.93  ours_bud:65.7/5.15  ours_pool:65.0/5.28  ours_shr:64.3/4.73  ours_pool_bud:65.3/5.60  ours_pool_shr:66.3/5.02  ours_shr_bud:65.0/4.87  ours_pool_shr_bud:66.7/5.22  myopic:64.0/5.08  ours_debate:64.0/4.53  ours_vote:66.7/4.96  debate_pool:65.7/6.00  best_base:67.0/5.56  best=['ac', 'ac', 'esc', 'ac', 'ac']
+B=4 ours - best_base: -1.56 pts  95% CI [-3.22, +0.11]
+B=4 ours_bud - best_base: -1.22 pts  95% CI [-2.89, +0.44]
+B=4 ours_pool - best_base: -0.89 pts  95% CI [-2.44, +0.56]
+B=4 ours_shr - best_base: -1.44 pts  95% CI [-3.11, +0.22]
+B=4 ours_pool_bud - best_base: -0.89 pts  95% CI [-2.44, +0.67]
+B=4 ours_pool_shr - best_base: -1.56 pts  95% CI [-3.22, +0.00]
+B=4 ours_shr_bud - best_base: -1.11 pts  95% CI [-2.78, +0.56]
+B=4 ours_pool_shr_bud - best_base: -1.67 pts  95% CI [-3.22, -0.11]
+B=4 myopic - best_base: -2.56 pts  95% CI [-4.22, -0.89]
+B=4 ours_debate - best_base: -1.33 pts  95% CI [-3.00, +0.33]
+B=4 ours_vote - best_base: -1.33 pts  95% CI [-2.78, +0.11]
+B=4 debate_pool - best_base: -0.44 pts  95% CI [-1.67, +0.78]
+B=6 ours - best_base: -1.00 pts  95% CI [-2.67, +0.78]
+B=6 ours_bud - best_base: -0.44 pts  95% CI [-2.11, +1.22]
+B=6 ours_pool - best_base: -0.44 pts  95% CI [-1.67, +0.78]
+B=6 ours_shr - best_base: -1.33 pts  95% CI [-3.11, +0.44]
+B=6 ours_pool_bud - best_base: -0.11 pts  95% CI [-1.22, +1.00]
+B=6 ours_pool_shr - best_base: -0.22 pts  95% CI [-1.33, +0.89]
+B=6 ours_shr_bud - best_base: -0.78 pts  95% CI [-2.44, +0.89]
+B=6 ours_pool_shr_bud - best_base: +0.00 pts  95% CI [-1.00, +0.89]
+B=6 myopic - best_base: -1.78 pts  95% CI [-3.56, +0.00]
+B=6 ours_debate - best_base: -1.44 pts  95% CI [-3.22, +0.33]
+B=6 ours_vote - best_base: -0.33 pts  95% CI [-1.44, +0.78]
+B=6 debate_pool - best_base: +0.67 pts  95% CI [-0.78, +2.11]
+--- R2 candidate scores (mean of B=4 and B=6 pooled differences, points)
+ours                   -1.28
+ours_bud               -0.83
+ours_pool              -0.67
+ours_shr               -1.39
+ours_pool_bud          -0.50
+ours_pool_shr          -0.89
+ours_shr_bud           -0.94
+ours_pool_shr_bud      -0.83

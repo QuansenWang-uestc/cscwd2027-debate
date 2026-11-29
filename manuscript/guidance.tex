@@ -1,0 +1,13 @@
+\section{Guidance for Collaborative Agent Systems}
+\label{sec:guidance}
+
+Our results translate into five rules for designers of cooperative systems that run small local models.
+(1)~\emph{Start with three independent answers} rather than one agent; with the single-agent stage, our controller was \res{d4_ours_nostage0} points less accurate at $B{=}4$ (Table~\ref{tab:abl}).
+(2)~\emph{Stop when they agree.} On unanimous questions (\res{unan3}\%), more votes keep accuracy at about \res{fig_agree_unanimous_a3}\% and debate lowers it, so an agreement check saves most of the budget at no loss.
+(3)~\emph{Otherwise vote, do not debate.} On split and majority questions, more independent votes gain the most accuracy per call (Fig.~\ref{fig:agree}).
+% TRIM-CANDIDATE-5: if the paper overflows to 7 pages, delete the next line (one sentence, about one printed line).
+Votes also run in parallel and faster.
+(4)~\emph{If agents must interact, vote over the transcript.} When a workflow needs debate, e.g., to expose reasoning to users, a transcript vote adds \res{gain_pool_d1} points after one round at no extra call, because it keeps the initial answers that conforming agents abandon.
+(5)~\emph{Mix models when several are available.} In a post hoc check, a vote over one answer from each of our three models beat three answers of one model by \res{ph_mix3_avg} points (95\% CI \res{ph_mix3_avg_ci}; fresh: \res{ph_fr_mix3_avg}) and matched the best model chosen in hindsight; we did not test mixed-model debate.
+With four answers per model (twelve calls), the mixed team reaches \res{ph_mix12}\%, \res{ph_mix12_avg} points above a single-model vote of the same size (95\% CI \res{ph_mix12_avg_ci}).
+A system that follows these rules is a three-agent team with an agreement check, as in Adaptive-Consistency or our controller at $B{=}6$. To go beyond this point, designers should invest in signals that identify the correct answer among disagreeing agents, such as verifiers, rather than in more calls. A direct answer of the same model did not suffice: FPC, which adds it to Adaptive-Consistency, missed its pre-specified criterion of beating the strongest baseline (Section~\ref{sec:results}).

@@ -1,0 +1,34 @@
+[2026-11-23 16:22:03] LOCK smoke_review
+[2026-11-23 16:22:03] FREE smoke_review rc=126 held_s=0
+[2026-11-23 16:22:07] LOCK smoke_review
+[2026-11-23 16:22:38] FREE smoke_review rc=1 held_s=31
+[2026-11-23 16:22:44] LOCK smoke_review
+[2026-11-23 16:23:13] FREE smoke_review rc=0 held_s=29
+[2026-11-23 16:23:35] LOCK review_dev_qwen25-3b
+[2026-11-23 18:14:18] NOTE session dropped after 16:26:06; review_dev_qwen25-3b lock held ~151 s (16:23:35-16:26:06, from its log; no FREE line)
+[2026-11-23 18:14:21] LOCK review_dev_gemma2-2b
+[2026-11-23 18:16:12] FREE review_dev_gemma2-2b rc=0 held_s=111
+[2026-11-23 18:16:12] LOCK review_dev_qwen3-1.7b
+[2026-11-23 18:18:25] FREE review_dev_qwen3-1.7b rc=0 held_s=133
+[2026-11-23 18:18:25] LOCK smoke_score
+[2026-11-23 18:18:45] FREE smoke_score rc=0 held_s=20
+[2026-11-23 18:18:45] LOCK score_dev_qwen25-3b
+[2026-11-23 18:19:13] FREE score_dev_qwen25-3b rc=0 held_s=28
+[2026-11-23 18:19:13] LOCK score_dev_gemma2-2b
+[2026-11-23 18:19:47] FREE score_dev_gemma2-2b rc=0 held_s=34
+[2026-11-23 18:19:47] LOCK score_dev_qwen3-1.7b
+[2026-11-23 18:20:16] FREE score_dev_qwen3-1.7b rc=0 held_s=29
+[2026-11-23 18:28:16] LOCK fresh_gen_qwen25-3b_1
+[2026-11-23 18:47:14] NOTE fresh_gen_qwen25-3b_1 (pid 1106358) ended; its wrapper died in the 18:37 disconnect, so no FREE line: lock held from 18:28:16 to this note
+[2026-11-23 18:47:14] LOCK fresh_score_qwen25-3b
+[2026-11-23 18:47:42] FREE fresh_score_qwen25-3b rc=0 held_s=28
+[2026-11-23 18:47:42] LOCK fresh_gen_qwen3-1.7b_c1
+[2026-11-23 18:48:23] ACCOUNT review_dev_qwen25-3b held_s=151 (16:23:35-16:26:06, see the 18:14:18 NOTE; wrapper died before its FREE line)
+[2026-11-23 18:48:23] ACCOUNT fresh_gen_qwen25-3b_1 held_s=1138 (18:28:16-18:47:14, see the 18:47:14 NOTE; wrapper died in the 18:37 disconnect)
+[2026-11-23 19:08:14] FREE fresh_gen_qwen3-1.7b_c1 rc=0 held_s=1232
+[2026-11-23 19:08:19] LOCK fresh_score_qwen3-1.7b_b timeout_s=3540
+[2026-11-23 19:08:43] FREE fresh_score_qwen3-1.7b_b rc=0 held_s=24
+[2026-11-23 19:08:43] LOCK fresh_gen_gemma2-2b_c1 timeout_s=3540
+[2026-11-23 19:43:57] FREE fresh_gen_gemma2-2b_c1 rc=0 held_s=2114
+[2026-11-23 19:43:57] LOCK fresh_score_gemma2-2b_b timeout_s=3540
+[2026-11-23 19:44:24] FREE fresh_score_gemma2-2b_b rc=0 held_s=27

@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Test accuracy (\%) at an average budget of $B{=}6$ calls per question. Knobs are chosen on development data; each test set is used once. Avg.\ is the mean over the nine settings; Calls is the mean number of agent calls actually spent on test. Bold marks the best value in each column.}
+\label{tab:main}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l ccc ccc ccc cc}
+\toprule
+ & \multicolumn{3}{c}{Qwen2.5-3B} & \multicolumn{3}{c}{Gemma-2-2B} & \multicolumn{3}{c}{Qwen3-1.7B} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & GSM8K & ARC & MMLU & GSM8K & ARC & MMLU & GSM8K & ARC & MMLU & Avg. & Calls \\
+\midrule
+Single agent & \res{t6_single_qwen25-3b_gsm8k} & \res{t6_single_qwen25-3b_arc} & \res{t6_single_qwen25-3b_mmlu} & \res{t6_single_gemma2-2b_gsm8k} & \res{t6_single_gemma2-2b_arc} & \res{t6_single_gemma2-2b_mmlu} & \res{t6_single_qwen3-1.7b_gsm8k} & \res{t6_single_qwen3-1.7b_arc} & \res{t6_single_qwen3-1.7b_mmlu} & \res{t6_single_avg} & \res{t6_single_calls} \\
+SC@$k$~\cite{wang2023sc} & \res{t6_sc_qwen25-3b_gsm8k} & \res{t6_sc_qwen25-3b_arc} & \res{t6_sc_qwen25-3b_mmlu} & \res{t6_sc_gemma2-2b_gsm8k} & \res{t6_sc_gemma2-2b_arc} & \res{t6_sc_gemma2-2b_mmlu} & \res{t6_sc_qwen3-1.7b_gsm8k} & \res{t6_sc_qwen3-1.7b_arc} & \res{t6_sc_qwen3-1.7b_mmlu} & \res{t6_sc_avg} & \res{t6_sc_calls} \\
+Adaptive-Consistency~\cite{aggarwal2023adaptive} & \res{t6_ac_qwen25-3b_gsm8k} & \res{t6_ac_qwen25-3b_arc} & \res{t6_ac_qwen25-3b_mmlu} & \res{t6_ac_gemma2-2b_gsm8k} & \res{t6_ac_gemma2-2b_arc} & \res{t6_ac_gemma2-2b_mmlu} & \res{t6_ac_qwen3-1.7b_gsm8k} & \res{t6_ac_qwen3-1.7b_arc} & \res{t6_ac_qwen3-1.7b_mmlu} & \res{t6_ac_avg} & \res{t6_ac_calls} \\
+ESC~\cite{li2024esc} & \res{t6_esc_qwen25-3b_gsm8k} & \res{t6_esc_qwen25-3b_arc} & \res{t6_esc_qwen25-3b_mmlu} & \res{t6_esc_gemma2-2b_gsm8k} & \res{t6_esc_gemma2-2b_arc} & \res{t6_esc_gemma2-2b_mmlu} & \res{t6_esc_qwen3-1.7b_gsm8k} & \res{t6_esc_qwen3-1.7b_arc} & \res{t6_esc_qwen3-1.7b_mmlu} & \res{t6_esc_avg} & \res{t6_esc_calls} \\
+Debate~\cite{du2024debate} & \res{t6_debate_qwen25-3b_gsm8k} & \res{t6_debate_qwen25-3b_arc} & \res{t6_debate_qwen25-3b_mmlu} & \res{t6_debate_gemma2-2b_gsm8k} & \res{t6_debate_gemma2-2b_arc} & \res{t6_debate_gemma2-2b_mmlu} & \res{t6_debate_qwen3-1.7b_gsm8k} & \res{t6_debate_qwen3-1.7b_arc} & \res{t6_debate_qwen3-1.7b_mmlu} & \res{t6_debate_avg} & \res{t6_debate_calls} \\
+Debate, unanimity stop & \res{t6_unanimity_qwen25-3b_gsm8k} & \res{t6_unanimity_qwen25-3b_arc} & \res{t6_unanimity_qwen25-3b_mmlu} & \res{t6_unanimity_gemma2-2b_gsm8k} & \res{t6_unanimity_gemma2-2b_arc} & \res{t6_unanimity_gemma2-2b_mmlu} & \res{t6_unanimity_qwen3-1.7b_gsm8k} & \res{t6_unanimity_qwen3-1.7b_arc} & \res{t6_unanimity_qwen3-1.7b_mmlu} & \res{t6_unanimity_avg} & \res{t6_unanimity_calls} \\
+DOWN~\cite{eo2025down} & \res{t6_down_qwen25-3b_gsm8k} & \res{t6_down_qwen25-3b_arc} & \res{t6_down_qwen25-3b_mmlu} & \res{t6_down_gemma2-2b_gsm8k} & \res{t6_down_gemma2-2b_arc} & \res{t6_down_gemma2-2b_mmlu} & \res{t6_down_qwen3-1.7b_gsm8k} & \res{t6_down_qwen3-1.7b_arc} & \res{t6_down_qwen3-1.7b_mmlu} & \res{t6_down_avg} & \res{t6_down_calls} \\
+\midrule
+\textbf{Value-aware controller} & \res{t6_ours_qwen25-3b_gsm8k} & \res{t6_ours_qwen25-3b_arc} & \res{t6_ours_qwen25-3b_mmlu} & \res{t6_ours_gemma2-2b_gsm8k} & \res{t6_ours_gemma2-2b_arc} & \res{t6_ours_gemma2-2b_mmlu} & \res{t6_ours_qwen3-1.7b_gsm8k} & \res{t6_ours_qwen3-1.7b_arc} & \res{t6_ours_qwen3-1.7b_mmlu} & \res{t6_ours_avg} & \res{t6_ours_calls} \\
+\bottomrule
+\end{tabular}
+\end{table*}

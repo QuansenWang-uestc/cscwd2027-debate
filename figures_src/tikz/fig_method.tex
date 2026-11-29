@@ -1,0 +1,97 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usetikzlibrary{arrows.meta,calc,backgrounds,shapes.geometric}
+\definecolor{ours}{HTML}{D55E00}
+\definecolor{vote}{HTML}{0072B2}
+\definecolor{deb}{HTML}{009E73}
+\definecolor{ink}{HTML}{222222}
+\definecolor{ans}{HTML}{8C8C8C}
+\definecolor{panel}{HTML}{F4F4F4}
+% bar values come from the paper's single number source (written by code/write_numbers.py)
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else 0\fi}
+\newcommand{\defres}[2]{\expandafter\def\csname res@#1\endcsname{#2}}
+\input{../../manuscript/numbers.tex}
+% one answer = one dot; grey = initial answers, blue = independent votes, green = debate answers
+\newcommand{\dotrow}[4]{% x, y, colour, fill
+  \foreach \i in {0,1,2} {\fill[#3, draw=#3, line width=0.35pt, fill=#4] ($(#1,#2)+(\i*0.17-0.17,0)$) circle (0.055);}}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=3.2pt]},
+  ar/.style={->, line width=0.6pt, rounded corners=1.5pt},
+  box/.style={rounded corners=2pt, line width=0.45pt, fill=white}]
+  % ------------------------------------------------ panel 1: the decision tree on a cost axis
+  \def\xa{0.36} \def\xb{1.22} \def\xc{2.42} \def\xd{3.32} \def\xe{4.22}
+  % nodes (frames first, dots on top)
+  \draw[box, draw=ans] (\xa-0.17,-0.17) rectangle (\xa+0.17,0.17);
+  \fill[ans] (\xa,0) circle (0.055);
+  \draw[box, draw=ans] (\xb-0.32,-0.17) rectangle (\xb+0.32,0.17);
+  \dotrow{\xb}{0}{ans}{ans}
+  % vote nodes grow upward: initial row + independent rows
+  \foreach \x/\r in {\xc/1,\xd/2,\xe/3} {
+    \draw[box, draw=vote] (\x-0.32,0.42) rectangle (\x+0.32,{0.68+0.17*\r});
+    \dotrow{\x}{0.55}{ans}{ans}
+    \foreach \k in {1,...,\r} {\dotrow{\x}{0.55+0.17*\k}{vote}{vote}}
+  }
+  % debate nodes grow downward: initial row + debate rounds, each answer reads the previous round
+  \foreach \x/\r in {\xc/1,\xd/2} {
+    \draw[box, draw=deb] (\x-0.32,-0.42) rectangle (\x+0.32,{-0.68-0.21*\r});
+    \foreach \k in {1,...,\r} {
+      \foreach \i in {0,1,2} \foreach \j in {0,1,2}
+        \draw[deb!70, line width=0.3pt] ($(\x,-0.55-0.21*\k+0.21)+(\i*0.17-0.17,0)$) -- ($(\x,-0.55-0.21*\k)+(\j*0.17-0.17,0)$);
+    }
+    \dotrow{\x}{-0.55}{ans}{ans}
+    \foreach \k in {1,...,\r} {\dotrow{\x}{-0.55-0.21*\k}{deb}{deb}}
+  }
+  % flow: orthogonal arrows
+  \draw[ar, ans] (\xa+0.17,0) -- (\xb-0.32,0);
+  \draw[line width=0.6pt, ans] (\xb+0.32,0) -- (\xb+0.55,0);
+  \draw[ar, vote] (\xb+0.55,0) |- (\xc-0.32,0.68);
+  \draw[ar, deb] (\xb+0.55,0) |- (\xc-0.32,-0.68);
+  \draw[ar, vote] (\xc+0.32,0.68) -- (\xd-0.32,0.68);
+  \draw[ar, vote] (\xd+0.32,0.68) -- (\xe-0.32,0.68);
+  \draw[ar, deb] (\xc+0.32,-0.68) -- (\xd-0.32,-0.68);
+  % stop: the controller's choice at every node (shown at the three-answer node)
+  \node[regular polygon, regular polygon sides=8, fill=ours, draw=white, line width=0.5pt, inner sep=0pt, minimum size=0.36cm,
+        double=ours, double distance=0.35pt] (stop) at (\xc,0) {};
+  \draw[ar, ours] (\xb+0.55,0) -- (stop.west);
+  \node[text=ours, anchor=west, font=\footnotesize, align=left, inner sep=1pt] at ($(stop.east)+(0.06,0)$) {Stop if\\[-1pt]$\hat q \ge \max Q$};
+  % branch labels
+  \node[text=vote, anchor=south, font=\footnotesize\bfseries] at (\xb+0.36,0.74) {Vote};
+  \node[text=deb, anchor=north, font=\footnotesize\bfseries] at (\xb+0.36,-0.74) {Debate};
+  % cost axis
+  \def\ya{-1.58}
+  \draw[ink!70, line width=0.45pt, ->] (0.05,\ya) -- (4.70,\ya);
+  \foreach \x/\c in {\xa/1,\xb/3,\xc/6,\xd/9,\xe/12} {
+    \draw[ink!70, line width=0.45pt] (\x,\ya) -- (\x,\ya+0.06);
+    \node[font=\scriptsize, text=ink, anchor=north, inner sep=1.2pt] at (\x,\ya) {\c};
+  }
+  \node[font=\scriptsize, text=ink, anchor=north east, inner sep=1.2pt] at (4.70,\ya-0.26) {Agent calls};
+  % ------------------------------------------------ panel 2: key result at six calls (horizontal bars)
+  \def\xo{6.30} \def\sc{0.42}   % bars start at 72 %, 0.42 cm per point
+  \pgfmathsetmacro{\hv}{(\res{node_v6}-72)*\sc}
+  \pgfmathsetmacro{\hd}{(\res{node_d1}-72)*\sc}
+  \pgfmathsetmacro{\hp}{(\res{node_d1_pool}-72)*\sc}
+  \def\ax{-1.02}
+  \foreach \y/\h/\col/\fil/\v in {0.52/\hv/vote/vote/node_v6, -0.04/\hd/deb/white/node_d1, -0.60/\hp/deb/deb/node_d1_pool} {
+    \draw[line width=0.8pt, draw=\col, fill=\fil] (\xo,\y-0.17) rectangle (\xo+\h,\y+0.17);
+    \node[font=\scriptsize\bfseries, text=\col, anchor=west, inner sep=1.5pt] at (\xo+\h,\y) {\res{\v}};
+  }
+  \node[font=\scriptsize, text=vote, anchor=east, inner sep=2pt] at (\xo,0.52) {Vote};
+  \node[font=\scriptsize, text=deb, anchor=east, inner sep=2pt] at (\xo,-0.04) {Debate};
+  \node[font=\scriptsize, text=deb, anchor=east, inner sep=2pt, align=right] at (\xo,-0.60) {Transcript\\[-2pt]vote};
+  \draw[ink!70, line width=0.45pt] (\xo,0.80) -- (\xo,\ax) -- (\xo+4.6*\sc,\ax);
+  \foreach \t in {72,74,76} {
+    \draw[ink!70, line width=0.45pt] ({\xo+(\t-72)*\sc},\ax) -- ({\xo+(\t-72)*\sc},\ax-0.06);
+    \node[font=\scriptsize, text=ink, anchor=north, inner sep=1.2pt] at ({\xo+(\t-72)*\sc},\ax-0.06) {\t};
+  }
+  \node[font=\scriptsize, text=ink, anchor=north, inner sep=1.2pt] at ({\xo+2*\sc},\ax-0.34) {Accuracy (\%)};
+  \node[font=\footnotesize\bfseries, text=ink, anchor=south] at (6.72,1.0) {At 6 calls};
+  % ------------------------------------------------ light rounded panels
+  \begin{scope}[on background layer]
+    \fill[panel, rounded corners=4pt] (-0.05,-2.07) rectangle (4.78,1.42);
+    \fill[panel, rounded corners=4pt] (4.88,-2.07) rectangle (8.65,1.42);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

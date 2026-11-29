@@ -1,0 +1,38 @@
+\section{Value-Aware Collaboration Controller}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_method.pdf}
+\caption{At six calls per question, voting over independent answers beats one debate round, and a transcript vote recovers most of the gap (test, mean of nine settings; bars start at 72\%). Left: the decision tree, where each dot is one answer (grey: initial, blue: independent vote, green: debate answer that reads the previous round). At every node the controller stops if the accuracy of stopping, $\hat q$, is at least the value $Q$ of every next action.}
+\label{fig:method}
+\end{figure}
+
+\subsection{Collaboration as a Sequential Decision}
+A team has $N{=}3$ agents that share one small open LLM. For each question, the team moves through the tree in Fig.~\ref{fig:method}. Agent~1 answers first. The team can then stop or ask agents 2 and 3 for independent answers. With three answers in hand, the team can stop, \emph{vote}, or \emph{debate}. Voting adds three independent answers per step, up to 12 answers, and outputs the plurality answer. Debating runs one round of the protocol of Du et al.~\cite{du2024debate}: every agent reads the two other agents' latest answers and writes an updated answer. We allow two debate rounds. A debate node outputs the plurality over all answers in the transcript so far (\emph{transcript vote}), instead of the plurality of the latest round only; Section~\ref{sec:results} tests both. Ties go to the earliest answer. Each node $v$ has a cumulative cost $c_v$ in agent calls, where one call is one agent response. Common fixed protocols are single paths of this tree: one agent ($c{=}1$), voting with 3--12 answers, and debate with one or two rounds ($c{=}6$ or $9$).
+
+\subsection{Consensus State}
+At each node the controller observes a compact state $s$. At the first node, $s$ is the tertile bin of agent~1's mean token probability, the confidence signal of DOWN~\cite{eo2025down}. At later nodes, $s$ combines two signals. The first is the agreement level of the answers: \emph{split} if the leading answer holds at most half of the votes, \emph{majority} if it holds more than half, and \emph{unanimous} if all answers agree. The second is a \emph{changed} flag, which is 1 if the plurality answer differs from that of the parent node. These signals come from outputs that the agents produce anyway, so the controller needs no judge, no extra call, and no training.
+
+\subsection{Backward Induction}
+Let $\hat y_v$ be the output if the team stops at node $v$, and let $y$ be the gold answer. For a price $\lambda\ge 0$ per call, the team maximizes the expected reward $\mathbb{1}[\hat y_\tau = y] - \lambda c_\tau$, where $\tau$ is the node where it stops. On development transcripts we count two tables: $\hat q_v(s)$, the accuracy of $\hat y_v$ among questions in state $s$ at node $v$; and $\hat P_{v\to u}(s'\mid s)$, the fraction of these questions that reach state $s'$ at child $u$. Both are smoothed toward node-level averages with a pseudo-count of 5. Values are computed from the leaves to the root:
+\begin{equation}
+\begin{split}
+V_v(s) &= \max\big\{\hat q_v(s),\ \max\nolimits_{u\in\mathrm{ch}(v)} Q_{vu}(s)\big\},\\
+Q_{vu}(s) &= -\lambda (c_u - c_v) + \textstyle\sum_{s'} \hat P_{v\to u}(s'\mid s)\, V_u(s').
+\end{split}
+\label{eq:bellman}
+\end{equation}
+At test time the team stops at $v$ if the first term attains the maximum. Otherwise it moves to the maximizing child. The term $Q_{vu}(s)$ is the value of continuing to child $u$. It is high only when the next action is expected to raise accuracy by more than its cost, not merely when the current answer looks unreliable. To meet an average budget of $B$ calls, we take the smallest $\lambda$ on a grid whose development cost is at most $B$. Fitting and solving Eq.~\eqref{eq:bellman} take milliseconds on a CPU.
+
+\subsection{Properties}
+The following properties hold for the estimated model $\mathcal{M}=(\hat q,\hat P)$. Let $A(\pi)$ and $C(\pi)$ denote the expected accuracy and cost of a policy $\pi$ of the tree in $\mathcal{M}$, and let $\pi_\lambda$ solve Eq.~\eqref{eq:bellman}. We give proof sketches; full proofs are in the supplementary material (\suppurl), which we release together with our code.
+
+\textbf{Proposition 1 (budget optimality).} Every policy $\pi$ with $C(\pi)\le C(\pi_\lambda)$ has $A(\pi)\le A(\pi_\lambda)$. \emph{Sketch:} optimality gives $A(\pi_\lambda)-A(\pi)\ge\lambda\,(C(\pi_\lambda)-C(\pi))\ge 0$, Everett's Lagrange multiplier argument~\cite{everett1963}.
+
+\textbf{Proposition 2 (monotonicity).} For $\lambda_1<\lambda_2$, $C(\pi_{\lambda_1})\ge C(\pi_{\lambda_2})$ and $A(\pi_{\lambda_1})\ge A(\pi_{\lambda_2})$, and the set of states where the policy stops grows with $\lambda$ at every node. \emph{Sketch:} adding the optimality inequalities of the two policies gives $(\lambda_2-\lambda_1)(C(\pi_{\lambda_1})-C(\pi_{\lambda_2}))\ge 0$; by induction from the leaves, every continuation value in Eq.~\eqref{eq:bellman} is non-increasing in $\lambda$.
+
+Proposition~1 implies that, in $\mathcal{M}$, the controller weakly dominates every fixed path of the tree with the same or lower cost.
+% TRIM-CANDIDATE-3: if the paper overflows to 7 pages, delete the next line (one sentence, about one printed line).
+Proposition~2 makes the sweep over $\lambda$ an accuracy--cost curve.
+If the state is Markov, a finite-sample bound in the supplementary material, based on Hoeffding's inequality~\cite{hoeffding1963}, limits the loss of $\pi_\lambda$ against the best policy of the tree; it grows with the number of cells, which is why the state is small. These statements concern the estimated model. Whether the controller beats existing rules on held-out questions is an empirical question, which we test next.

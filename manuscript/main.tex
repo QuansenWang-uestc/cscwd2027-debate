@@ -1,0 +1,40 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+% URL of the public repository that holds the supplementary material, code, protocols and result files
+\newcommand{\suppurl}{\url{https://github.com/QuansenWang-uestc/cscwd2027-debate}}
+% ---------- single source of numbers: numbers.tex (written by code/write_numbers.py) ----------
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textcolor{red}{\textsf{TBD}}\fi}
+\newcommand{\defres}[2]{\expandafter\def\csname res@#1\endcsname{#2}}
+\input{numbers}
+
+\begin{document}
+\title{Vote, Debate, or Stop? A Cost-Matched Study of\\ Collaboration among Small LLM Agents}
+\input{authors}
+\maketitle
+\begin{abstract}
+Teams of small open LLM agents can vote over independent answers or debate, and every extra agent or round costs a model call. We ask which action pays off under a fixed budget of calls. We cast collaboration as a decision tree over stopping, voting, and debating, and compare all rules on the same model outputs. We study three open models with 1.7B--3B parameters on GSM8K, ARC-Challenge, and MMLU. At equal calls, a vote over six independent answers beats one debate round in \res{nset_d1_lt_v6_w} of nine settings (\res{node_v6}\% vs.\ \res{node_d1}\%). Voting over the whole debate transcript recovers most of this gap (\res{gain_pool_d1} points). The three initial answers agree on \res{unan3}\% of questions, and a per-question oracle reaches its ceiling of \res{oracle_B2}\% within two calls on average, so the headroom lies in choosing the answer rather than in spending more calls. We also give a value-aware controller that is provably budget-optimal and monotone under its estimated model. At six calls per question, it is comparable to Adaptive-Consistency (\res{d6_best_base} points, 95\% CI \res{d6_best_base_ci}) and beats DOWN and unanimity-stopped debate. These results replicate on \res{fr_n_total} fresh questions and hold for teams of three agents that share one small model. For such teams, we recommend sampling three answers, stopping when they agree, and otherwise voting, over the whole transcript whenever the agents debate.
+\end{abstract}
+\begin{IEEEkeywords}
+multi-agent collaboration, large language models, multi-agent debate, optimal stopping, budget allocation
+\end{IEEEkeywords}
+\input{intro}
+\input{related}
+\input{method}
+\input{setup}
+\input{results}
+\input{guidance}
+\input{conclusion}
+\section*{Acknowledgment}
+The authors used Claude (Anthropic) to assist with writing code, plotting figures, and polishing the manuscript. All other work was completed by the human authors, who reviewed and verified all content and take full responsibility for it.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,4 @@
+[2026-11-23 18:27:48 CST] sha256 7f5b1f1caaa8ce1241d9f51fddeb06ee47e043e27b5a52da18ad416bd67ef793 experiments/preregistration_v2.md (written before any fresh draw; data/*_fresh.jsonl absent: 0 files; fresh transcripts: 0)
+[2026-11-23 18:28:03 CST] fresh split drawn: data/fresh_manifest.json sha256 a31b922c5aedabe8ce0c0a518e2bccee13326569ca5033feb3b495fb9fc8c738
+[2026-11-24 00:48:06 CST] START run_eval_v2.py --target fresh (single confirmatory run)
+[2026-11-24 00:48:21 CST] END run_eval_v2.py --target fresh; summary sha256 289048818a71c5b34902236e0d2614e53e04e137be2278f5736b24ec8352859d

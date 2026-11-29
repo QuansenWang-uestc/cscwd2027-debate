@@ -1,0 +1,19 @@
+{
+ "config": {
+  "score_version": "s1",
+  "gpu_mem": 0.29,
+  "max_model_len": 4096,
+  "prefix_mc": "The answer is (",
+  "prefix_num": "The answer is",
+  "suffix_num": "."
+ },
+ "hash": "3551efa1",
+ "model": "qwen3-1.7b",
+ "transcript": "results/gen/qwen3-1.7b__gsm8k__fresh__3dbfbd2f84.jsonl.gz",
+ "n": 500,
+ "n_prompts": 1007,
+ "t_load": 16.514740705490112,
+ "total_s": 2.36627459526062,
+ "vllm": "0.34.0",
+ "finished": "2026-11-23 19:08:38"
+}

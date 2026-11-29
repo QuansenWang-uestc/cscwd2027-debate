@@ -1,0 +1,17 @@
+\section{Introduction}
+\label{sec:intro}
+
+Teams of LLM agents can solve reasoning questions together. In multi-agent debate, several agents answer a question, read each other's answers, and revise their answers over a few rounds~\cite{du2024debate,liang2024divergent}.
+% TRIM-CANDIDATE-1: if the paper overflows to 7 pages, delete the next line (one sentence, about one printed line).
+Such collaboration is attractive for small open models, because a whole team fits on one local GPU.
+However, collaboration has a price. Each extra agent or round is another model call, and debate prompts grow with every round. Moreover, careful comparisons find that debate often adds little over a majority vote of independent answers at the same cost~\cite{smit2024mad,choi2025debate}.
+
+These findings raise a per-question design problem. For an easy question, one agent may suffice. For a harder question, the team may profit from more independent votes, from another debate round, or from neither. Most existing rules either fix the budget or stop once the answer looks reliable, for example when all agents agree or when the first agent is confident~\cite{eo2025down,hu2025stability}. Reliability and usefulness are different things. A team that is split on a question it cannot solve should stop, even though its answer is unreliable, because more calls will not help.
+
+We study this problem in a cost-matched setting. We cast collaboration as a decision tree over five actions: answer with one agent, add two agents, vote with more independent answers, debate another round, or stop (Fig.~\ref{fig:method}). With three open models of 1.7B--3B parameters, we generate all transcripts for GSM8K, ARC-Challenge, and MMLU once. Every rule then runs on the same outputs, so all comparisons are paired and cost-matched. On this tree we also build a value-aware controller, which continues only when the accuracy gain expected from the next action, estimated on development questions, is worth the price of its calls. Our contributions are:
+\begin{itemize}
+\item \textbf{Voting beats debate at equal cost.} At six calls, a vote over six independent answers reaches \res{node_v6}\% and one debate round \res{node_d1}\%; voting wins in \res{nset_d1_lt_v6_w} of nine settings. Debating agents conform: a minority agent adopts the majority answer in \res{ph_min_to_maj}\% of two-to-one splits (post hoc). A \emph{transcript vote}, the plurality over all answers of a debate, recovers most of the gap (Section~\ref{sec:results}).
+\item \textbf{The headroom lies in choosing the answer.} The three initial answers agree on \res{unan3}\% of questions, and further votes barely change accuracy on them. A per-question oracle reaches its ceiling of \res{oracle_B2}\% within two calls on average (Section~\ref{sec:results}).
+\item \textbf{A value-aware controller with guarantees.} Under its estimated model, the controller is budget-optimal and monotone in the price per call (Section~\ref{sec:method}). On test data it is comparable to Adaptive-Consistency and beats DOWN and unanimity-stopped debate (Section~\ref{sec:results}).
+\item \textbf{Guidance for collaborative agent systems.} We turn these findings into five simple rules for teams of small local models (Section~\ref{sec:guidance}).
+\end{itemize}

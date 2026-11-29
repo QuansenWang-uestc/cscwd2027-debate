@@ -1,0 +1,116 @@
+\section{Post Hoc Analyses}
+\label{sec:posthoc}
+The analyses in this section were added after the single test evaluation and after the confirmatory fresh-data run (revision of 2026-11-24). They read the cached transcripts and generation logs, change no method, knob, or reported comparison, and are exploratory. All numbers are written by \texttt{code/posthoc/write\_numbers\_posthoc.py} from \texttt{results/posthoc/} (scripts \texttt{analyze.py} and \texttt{summarize.py}); confidence intervals are paired bootstrap 95\% intervals with \res{ph_boot_n} resamples of questions within settings or benchmarks.
+
+\subsection{Conformity in the first debate round}
+We use the questions whose three initial answers are all parsable and split two to one: \res{ph_n21} test questions and \res{ph_fr_n21} fresh questions over the nine settings. The \emph{minority agent} holds the single differing answer. An agent \emph{adopts} an answer if its first-round answer equals it. On test, the minority agent adopts the majority answer in \res{ph_min_to_maj}\% of these questions and a majority agent the minority answer in \res{ph_maj_to_min}\% (fresh: \res{ph_fr_min_to_maj}\% and \res{ph_fr_maj_to_min}\%). A correct minority agent gives up its answer in \res{ph_minc_giveup}\% of the \res{ph_nminc} questions with a correct minority, and a wrong one in \res{ph_majc_giveup}\% of the \res{ph_nmajc} questions with a correct majority (difference \res{ph_giveup_gap} points, \res{ph_giveup_gap_ci}; fresh: \res{ph_fr_minc_giveup}\% and \res{ph_fr_majc_giveup}\%, \res{ph_fr_giveup_gap} points, \res{ph_fr_giveup_gap_ci}). In the remaining 2--1 questions neither answer is correct.
+
+On questions with a correct majority, the first-round plurality is correct in \res{ph_majc_d1}\% of cases, a vote over six independent answers in \res{ph_majc_v6}\%, and the transcript vote after one round in \res{ph_majc_pool}\% (debate minus vote: \res{ph_majc_diff} points, \res{ph_majc_diff_ci}; fresh: \res{ph_fr_majc_d1}\%, \res{ph_fr_majc_v6}\%, \res{ph_fr_majc_pool}\%, \res{ph_fr_majc_diff} points, \res{ph_fr_majc_diff_ci}). On questions with a correct minority, the three numbers are \res{ph_minc_d1}\%, \res{ph_minc_v6}\%, and \res{ph_minc_pool}\% (\res{ph_minc_diff} points, \res{ph_minc_diff_ci}; fresh: \res{ph_fr_minc_d1}\%, \res{ph_fr_minc_v6}\%, \res{ph_fr_minc_pool}\%, \res{ph_fr_minc_diff} points, \res{ph_fr_minc_diff_ci}). The transcript vote thus protects correct majorities but rescues correct minorities less often than a debate round, because the two initial majority answers keep counting. Mean pairwise agreement among the three agents (all answers parsable) is \res{ph_agree_r0}\% for the initial answers, \res{ph_agree_r1}\% after one round, and \res{ph_agree_r2}\% after two; three further independent answers agree on \res{ph_agree_ind}\% (fresh: \res{ph_fr_agree_r0}\%, \res{ph_fr_agree_r1}\%, \res{ph_fr_agree_r2}\%, \res{ph_fr_agree_ind}\%). Table~\ref{tab:conf} gives the numbers per setting.
+
+\begin{table}[h]
+\centering
+\caption{Conformity in the first debate round on questions whose initial answers split two to one (post hoc). M$\to$m: share of majority agents that adopt the minority answer; m$\to$M: share of minority agents that adopt the majority answer. ``Kept'' and ``rescued'': share of questions whose answer is correct after one debate round (last-round vote) or after a vote over six independent answers.}
+\label{tab:conf}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll r rr rrr rrr}
+\toprule
+ & & & & & \multicolumn{3}{c}{Correct majority} & \multicolumn{3}{c}{Correct minority} \\
+\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Split & Setting & 2--1 & m$\to$M & M$\to$m & $n$ & Debate & Vote & $n$ & Debate & Vote \\
+\midrule
+Test & Qwen2.5-3B GSM8K & \res{ph_c_test_qwen25-3b_gsm8k_n} & \res{ph_c_test_qwen25-3b_gsm8k_m2M} & \res{ph_c_test_qwen25-3b_gsm8k_M2m} & \res{ph_c_test_qwen25-3b_gsm8k_nmajc} & \res{ph_c_test_qwen25-3b_gsm8k_majc_d1} & \res{ph_c_test_qwen25-3b_gsm8k_majc_v6} & \res{ph_c_test_qwen25-3b_gsm8k_nminc} & \res{ph_c_test_qwen25-3b_gsm8k_minc_d1} & \res{ph_c_test_qwen25-3b_gsm8k_minc_v6} \\
+ & Qwen2.5-3B ARC & \res{ph_c_test_qwen25-3b_arc_n} & \res{ph_c_test_qwen25-3b_arc_m2M} & \res{ph_c_test_qwen25-3b_arc_M2m} & \res{ph_c_test_qwen25-3b_arc_nmajc} & \res{ph_c_test_qwen25-3b_arc_majc_d1} & \res{ph_c_test_qwen25-3b_arc_majc_v6} & \res{ph_c_test_qwen25-3b_arc_nminc} & \res{ph_c_test_qwen25-3b_arc_minc_d1} & \res{ph_c_test_qwen25-3b_arc_minc_v6} \\
+ & Qwen2.5-3B MMLU & \res{ph_c_test_qwen25-3b_mmlu_n} & \res{ph_c_test_qwen25-3b_mmlu_m2M} & \res{ph_c_test_qwen25-3b_mmlu_M2m} & \res{ph_c_test_qwen25-3b_mmlu_nmajc} & \res{ph_c_test_qwen25-3b_mmlu_majc_d1} & \res{ph_c_test_qwen25-3b_mmlu_majc_v6} & \res{ph_c_test_qwen25-3b_mmlu_nminc} & \res{ph_c_test_qwen25-3b_mmlu_minc_d1} & \res{ph_c_test_qwen25-3b_mmlu_minc_v6} \\
+ & Gemma-2-2B GSM8K & \res{ph_c_test_gemma2-2b_gsm8k_n} & \res{ph_c_test_gemma2-2b_gsm8k_m2M} & \res{ph_c_test_gemma2-2b_gsm8k_M2m} & \res{ph_c_test_gemma2-2b_gsm8k_nmajc} & \res{ph_c_test_gemma2-2b_gsm8k_majc_d1} & \res{ph_c_test_gemma2-2b_gsm8k_majc_v6} & \res{ph_c_test_gemma2-2b_gsm8k_nminc} & \res{ph_c_test_gemma2-2b_gsm8k_minc_d1} & \res{ph_c_test_gemma2-2b_gsm8k_minc_v6} \\
+ & Gemma-2-2B ARC & \res{ph_c_test_gemma2-2b_arc_n} & \res{ph_c_test_gemma2-2b_arc_m2M} & \res{ph_c_test_gemma2-2b_arc_M2m} & \res{ph_c_test_gemma2-2b_arc_nmajc} & \res{ph_c_test_gemma2-2b_arc_majc_d1} & \res{ph_c_test_gemma2-2b_arc_majc_v6} & \res{ph_c_test_gemma2-2b_arc_nminc} & \res{ph_c_test_gemma2-2b_arc_minc_d1} & \res{ph_c_test_gemma2-2b_arc_minc_v6} \\
+ & Gemma-2-2B MMLU & \res{ph_c_test_gemma2-2b_mmlu_n} & \res{ph_c_test_gemma2-2b_mmlu_m2M} & \res{ph_c_test_gemma2-2b_mmlu_M2m} & \res{ph_c_test_gemma2-2b_mmlu_nmajc} & \res{ph_c_test_gemma2-2b_mmlu_majc_d1} & \res{ph_c_test_gemma2-2b_mmlu_majc_v6} & \res{ph_c_test_gemma2-2b_mmlu_nminc} & \res{ph_c_test_gemma2-2b_mmlu_minc_d1} & \res{ph_c_test_gemma2-2b_mmlu_minc_v6} \\
+ & Qwen3-1.7B GSM8K & \res{ph_c_test_qwen3-1.7b_gsm8k_n} & \res{ph_c_test_qwen3-1.7b_gsm8k_m2M} & \res{ph_c_test_qwen3-1.7b_gsm8k_M2m} & \res{ph_c_test_qwen3-1.7b_gsm8k_nmajc} & \res{ph_c_test_qwen3-1.7b_gsm8k_majc_d1} & \res{ph_c_test_qwen3-1.7b_gsm8k_majc_v6} & \res{ph_c_test_qwen3-1.7b_gsm8k_nminc} & \res{ph_c_test_qwen3-1.7b_gsm8k_minc_d1} & \res{ph_c_test_qwen3-1.7b_gsm8k_minc_v6} \\
+ & Qwen3-1.7B ARC & \res{ph_c_test_qwen3-1.7b_arc_n} & \res{ph_c_test_qwen3-1.7b_arc_m2M} & \res{ph_c_test_qwen3-1.7b_arc_M2m} & \res{ph_c_test_qwen3-1.7b_arc_nmajc} & \res{ph_c_test_qwen3-1.7b_arc_majc_d1} & \res{ph_c_test_qwen3-1.7b_arc_majc_v6} & \res{ph_c_test_qwen3-1.7b_arc_nminc} & \res{ph_c_test_qwen3-1.7b_arc_minc_d1} & \res{ph_c_test_qwen3-1.7b_arc_minc_v6} \\
+ & Qwen3-1.7B MMLU & \res{ph_c_test_qwen3-1.7b_mmlu_n} & \res{ph_c_test_qwen3-1.7b_mmlu_m2M} & \res{ph_c_test_qwen3-1.7b_mmlu_M2m} & \res{ph_c_test_qwen3-1.7b_mmlu_nmajc} & \res{ph_c_test_qwen3-1.7b_mmlu_majc_d1} & \res{ph_c_test_qwen3-1.7b_mmlu_majc_v6} & \res{ph_c_test_qwen3-1.7b_mmlu_nminc} & \res{ph_c_test_qwen3-1.7b_mmlu_minc_d1} & \res{ph_c_test_qwen3-1.7b_mmlu_minc_v6} \\
+\midrule
+Fresh & Qwen2.5-3B GSM8K & \res{ph_c_fresh_qwen25-3b_gsm8k_n} & \res{ph_c_fresh_qwen25-3b_gsm8k_m2M} & \res{ph_c_fresh_qwen25-3b_gsm8k_M2m} & \res{ph_c_fresh_qwen25-3b_gsm8k_nmajc} & \res{ph_c_fresh_qwen25-3b_gsm8k_majc_d1} & \res{ph_c_fresh_qwen25-3b_gsm8k_majc_v6} & \res{ph_c_fresh_qwen25-3b_gsm8k_nminc} & \res{ph_c_fresh_qwen25-3b_gsm8k_minc_d1} & \res{ph_c_fresh_qwen25-3b_gsm8k_minc_v6} \\
+ & Qwen2.5-3B ARC & \res{ph_c_fresh_qwen25-3b_arc_n} & \res{ph_c_fresh_qwen25-3b_arc_m2M} & \res{ph_c_fresh_qwen25-3b_arc_M2m} & \res{ph_c_fresh_qwen25-3b_arc_nmajc} & \res{ph_c_fresh_qwen25-3b_arc_majc_d1} & \res{ph_c_fresh_qwen25-3b_arc_majc_v6} & \res{ph_c_fresh_qwen25-3b_arc_nminc} & \res{ph_c_fresh_qwen25-3b_arc_minc_d1} & \res{ph_c_fresh_qwen25-3b_arc_minc_v6} \\
+ & Qwen2.5-3B MMLU & \res{ph_c_fresh_qwen25-3b_mmlu_n} & \res{ph_c_fresh_qwen25-3b_mmlu_m2M} & \res{ph_c_fresh_qwen25-3b_mmlu_M2m} & \res{ph_c_fresh_qwen25-3b_mmlu_nmajc} & \res{ph_c_fresh_qwen25-3b_mmlu_majc_d1} & \res{ph_c_fresh_qwen25-3b_mmlu_majc_v6} & \res{ph_c_fresh_qwen25-3b_mmlu_nminc} & \res{ph_c_fresh_qwen25-3b_mmlu_minc_d1} & \res{ph_c_fresh_qwen25-3b_mmlu_minc_v6} \\
+ & Gemma-2-2B GSM8K & \res{ph_c_fresh_gemma2-2b_gsm8k_n} & \res{ph_c_fresh_gemma2-2b_gsm8k_m2M} & \res{ph_c_fresh_gemma2-2b_gsm8k_M2m} & \res{ph_c_fresh_gemma2-2b_gsm8k_nmajc} & \res{ph_c_fresh_gemma2-2b_gsm8k_majc_d1} & \res{ph_c_fresh_gemma2-2b_gsm8k_majc_v6} & \res{ph_c_fresh_gemma2-2b_gsm8k_nminc} & \res{ph_c_fresh_gemma2-2b_gsm8k_minc_d1} & \res{ph_c_fresh_gemma2-2b_gsm8k_minc_v6} \\
+ & Gemma-2-2B ARC & \res{ph_c_fresh_gemma2-2b_arc_n} & \res{ph_c_fresh_gemma2-2b_arc_m2M} & \res{ph_c_fresh_gemma2-2b_arc_M2m} & \res{ph_c_fresh_gemma2-2b_arc_nmajc} & \res{ph_c_fresh_gemma2-2b_arc_majc_d1} & \res{ph_c_fresh_gemma2-2b_arc_majc_v6} & \res{ph_c_fresh_gemma2-2b_arc_nminc} & \res{ph_c_fresh_gemma2-2b_arc_minc_d1} & \res{ph_c_fresh_gemma2-2b_arc_minc_v6} \\
+ & Gemma-2-2B MMLU & \res{ph_c_fresh_gemma2-2b_mmlu_n} & \res{ph_c_fresh_gemma2-2b_mmlu_m2M} & \res{ph_c_fresh_gemma2-2b_mmlu_M2m} & \res{ph_c_fresh_gemma2-2b_mmlu_nmajc} & \res{ph_c_fresh_gemma2-2b_mmlu_majc_d1} & \res{ph_c_fresh_gemma2-2b_mmlu_majc_v6} & \res{ph_c_fresh_gemma2-2b_mmlu_nminc} & \res{ph_c_fresh_gemma2-2b_mmlu_minc_d1} & \res{ph_c_fresh_gemma2-2b_mmlu_minc_v6} \\
+ & Qwen3-1.7B GSM8K & \res{ph_c_fresh_qwen3-1.7b_gsm8k_n} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_m2M} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_M2m} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_nmajc} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_majc_d1} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_majc_v6} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_nminc} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_minc_d1} & \res{ph_c_fresh_qwen3-1.7b_gsm8k_minc_v6} \\
+ & Qwen3-1.7B ARC & \res{ph_c_fresh_qwen3-1.7b_arc_n} & \res{ph_c_fresh_qwen3-1.7b_arc_m2M} & \res{ph_c_fresh_qwen3-1.7b_arc_M2m} & \res{ph_c_fresh_qwen3-1.7b_arc_nmajc} & \res{ph_c_fresh_qwen3-1.7b_arc_majc_d1} & \res{ph_c_fresh_qwen3-1.7b_arc_majc_v6} & \res{ph_c_fresh_qwen3-1.7b_arc_nminc} & \res{ph_c_fresh_qwen3-1.7b_arc_minc_d1} & \res{ph_c_fresh_qwen3-1.7b_arc_minc_v6} \\
+ & Qwen3-1.7B MMLU & \res{ph_c_fresh_qwen3-1.7b_mmlu_n} & \res{ph_c_fresh_qwen3-1.7b_mmlu_m2M} & \res{ph_c_fresh_qwen3-1.7b_mmlu_M2m} & \res{ph_c_fresh_qwen3-1.7b_mmlu_nmajc} & \res{ph_c_fresh_qwen3-1.7b_mmlu_majc_d1} & \res{ph_c_fresh_qwen3-1.7b_mmlu_majc_v6} & \res{ph_c_fresh_qwen3-1.7b_mmlu_nminc} & \res{ph_c_fresh_qwen3-1.7b_mmlu_minc_d1} & \res{ph_c_fresh_qwen3-1.7b_mmlu_minc_v6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Generation time per call}
+The generation script times each call of the vLLM engine. One call processes one round for all questions of a setting: round~0 produces the 12 independent answers per question (12 samples of one prompt), and each debate round produces three answers per question with longer prompts. We divide the time of a round by its number of agent calls. The GPU was shared with another service, so these are measurements of our runs, not a controlled latency benchmark; they depend on the batch composition and the serving setup. On test, an independent answer took \res{ph_ms_r0}~ms per call, a first-round debate call \res{ph_ms_r1}~ms, and a second-round call \res{ph_ms_r2}~ms (development: \res{ph_dev_ms_r0}, \res{ph_dev_ms_r1}, \res{ph_dev_ms_r2}~ms; fresh: \res{ph_fresh_ms_r0}, \res{ph_fresh_ms_r1}, \res{ph_fresh_ms_r2}~ms). Over all \res{ph_runs} runs, a first-round debate call took between \res{ph_minratio_r1} and \res{ph_maxratio_r1} times as long as an independent answer, and a second-round call at least \res{ph_minratio_r2} times as long. Summed over the nine test runs, the 12 independent answers per question took \res{ph_sum_r0}~minutes, the first debate round \res{ph_sum_r1}~minutes, and the second \res{ph_sum_r2}~minutes. Table~\ref{tab:rt} lists every run.
+
+\begin{table}[h]
+\centering
+\caption{Generation time per agent call (ms) for each run (post hoc, from the generation logs; one shared GPU, vLLM, bfloat16). r0: independent answers; r1, r2: debate rounds.}
+\label{tab:rt}
+\begin{tabular}{l rrr rrr rrr}
+\toprule
+ & \multicolumn{3}{c}{Development} & \multicolumn{3}{c}{Test} & \multicolumn{3}{c}{Fresh} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Setting & r0 & r1 & r2 & r0 & r1 & r2 & r0 & r1 & r2 \\
+\midrule
+Qwen2.5-3B GSM8K & \res{ph_rt_dev_qwen25-3b_gsm8k_r0} & \res{ph_rt_dev_qwen25-3b_gsm8k_r1} & \res{ph_rt_dev_qwen25-3b_gsm8k_r2} & \res{ph_rt_test_qwen25-3b_gsm8k_r0} & \res{ph_rt_test_qwen25-3b_gsm8k_r1} & \res{ph_rt_test_qwen25-3b_gsm8k_r2} & \res{ph_rt_fresh_qwen25-3b_gsm8k_r0} & \res{ph_rt_fresh_qwen25-3b_gsm8k_r1} & \res{ph_rt_fresh_qwen25-3b_gsm8k_r2} \\
+Qwen2.5-3B ARC & \res{ph_rt_dev_qwen25-3b_arc_r0} & \res{ph_rt_dev_qwen25-3b_arc_r1} & \res{ph_rt_dev_qwen25-3b_arc_r2} & \res{ph_rt_test_qwen25-3b_arc_r0} & \res{ph_rt_test_qwen25-3b_arc_r1} & \res{ph_rt_test_qwen25-3b_arc_r2} & \res{ph_rt_fresh_qwen25-3b_arc_r0} & \res{ph_rt_fresh_qwen25-3b_arc_r1} & \res{ph_rt_fresh_qwen25-3b_arc_r2} \\
+Qwen2.5-3B MMLU & \res{ph_rt_dev_qwen25-3b_mmlu_r0} & \res{ph_rt_dev_qwen25-3b_mmlu_r1} & \res{ph_rt_dev_qwen25-3b_mmlu_r2} & \res{ph_rt_test_qwen25-3b_mmlu_r0} & \res{ph_rt_test_qwen25-3b_mmlu_r1} & \res{ph_rt_test_qwen25-3b_mmlu_r2} & \res{ph_rt_fresh_qwen25-3b_mmlu_r0} & \res{ph_rt_fresh_qwen25-3b_mmlu_r1} & \res{ph_rt_fresh_qwen25-3b_mmlu_r2} \\
+Gemma-2-2B GSM8K & \res{ph_rt_dev_gemma2-2b_gsm8k_r0} & \res{ph_rt_dev_gemma2-2b_gsm8k_r1} & \res{ph_rt_dev_gemma2-2b_gsm8k_r2} & \res{ph_rt_test_gemma2-2b_gsm8k_r0} & \res{ph_rt_test_gemma2-2b_gsm8k_r1} & \res{ph_rt_test_gemma2-2b_gsm8k_r2} & \res{ph_rt_fresh_gemma2-2b_gsm8k_r0} & \res{ph_rt_fresh_gemma2-2b_gsm8k_r1} & \res{ph_rt_fresh_gemma2-2b_gsm8k_r2} \\
+Gemma-2-2B ARC & \res{ph_rt_dev_gemma2-2b_arc_r0} & \res{ph_rt_dev_gemma2-2b_arc_r1} & \res{ph_rt_dev_gemma2-2b_arc_r2} & \res{ph_rt_test_gemma2-2b_arc_r0} & \res{ph_rt_test_gemma2-2b_arc_r1} & \res{ph_rt_test_gemma2-2b_arc_r2} & \res{ph_rt_fresh_gemma2-2b_arc_r0} & \res{ph_rt_fresh_gemma2-2b_arc_r1} & \res{ph_rt_fresh_gemma2-2b_arc_r2} \\
+Gemma-2-2B MMLU & \res{ph_rt_dev_gemma2-2b_mmlu_r0} & \res{ph_rt_dev_gemma2-2b_mmlu_r1} & \res{ph_rt_dev_gemma2-2b_mmlu_r2} & \res{ph_rt_test_gemma2-2b_mmlu_r0} & \res{ph_rt_test_gemma2-2b_mmlu_r1} & \res{ph_rt_test_gemma2-2b_mmlu_r2} & \res{ph_rt_fresh_gemma2-2b_mmlu_r0} & \res{ph_rt_fresh_gemma2-2b_mmlu_r1} & \res{ph_rt_fresh_gemma2-2b_mmlu_r2} \\
+Qwen3-1.7B GSM8K & \res{ph_rt_dev_qwen3-1.7b_gsm8k_r0} & \res{ph_rt_dev_qwen3-1.7b_gsm8k_r1} & \res{ph_rt_dev_qwen3-1.7b_gsm8k_r2} & \res{ph_rt_test_qwen3-1.7b_gsm8k_r0} & \res{ph_rt_test_qwen3-1.7b_gsm8k_r1} & \res{ph_rt_test_qwen3-1.7b_gsm8k_r2} & \res{ph_rt_fresh_qwen3-1.7b_gsm8k_r0} & \res{ph_rt_fresh_qwen3-1.7b_gsm8k_r1} & \res{ph_rt_fresh_qwen3-1.7b_gsm8k_r2} \\
+Qwen3-1.7B ARC & \res{ph_rt_dev_qwen3-1.7b_arc_r0} & \res{ph_rt_dev_qwen3-1.7b_arc_r1} & \res{ph_rt_dev_qwen3-1.7b_arc_r2} & \res{ph_rt_test_qwen3-1.7b_arc_r0} & \res{ph_rt_test_qwen3-1.7b_arc_r1} & \res{ph_rt_test_qwen3-1.7b_arc_r2} & \res{ph_rt_fresh_qwen3-1.7b_arc_r0} & \res{ph_rt_fresh_qwen3-1.7b_arc_r1} & \res{ph_rt_fresh_qwen3-1.7b_arc_r2} \\
+Qwen3-1.7B MMLU & \res{ph_rt_dev_qwen3-1.7b_mmlu_r0} & \res{ph_rt_dev_qwen3-1.7b_mmlu_r1} & \res{ph_rt_dev_qwen3-1.7b_mmlu_r2} & \res{ph_rt_test_qwen3-1.7b_mmlu_r0} & \res{ph_rt_test_qwen3-1.7b_mmlu_r1} & \res{ph_rt_test_qwen3-1.7b_mmlu_r2} & \res{ph_rt_fresh_qwen3-1.7b_mmlu_r0} & \res{ph_rt_fresh_qwen3-1.7b_mmlu_r1} & \res{ph_rt_fresh_qwen3-1.7b_mmlu_r2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mixed-model voting teams}
+The three models answered the same test questions and the same fresh questions. A mixed team with $j$ answers per model takes the first $j$ independent answers of each model ($3j$ calls) and outputs their plurality; ties go to the earliest answer in the order model~1, model~2, model~3, model~1, \dots. It is compared with SC@$3j$ of each single model. ``Best model'' is the most accurate single model per benchmark on the same split, chosen in hindsight, which favours the single-model team. Calls of different models have different costs (1.7B--3B parameters), and we did not run debates between different models. Pairwise agreement between the first answers of two different models is \res{ph_agree_cross}\% on test (fresh: \res{ph_fr_agree_cross}\%), against \res{ph_agree_r0}\% among the initial answers of one model. Table~\ref{tab:mixpool} gives pooled differences and Table~\ref{tab:mix} the accuracy per benchmark.
+
+\begin{table}[h]
+\centering
+\caption{Mixed-model voting teams (post hoc): accuracy (\%, mean over the three benchmarks) and paired differences (points, 95\% CI) to a single-model vote with the same number of calls.}
+\label{tab:mixpool}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r rrr ll}
+\toprule
+Split & Calls & Mixed & Single (mean) & Best model & Mixed $-$ single mean & Mixed $-$ best model \\
+\midrule
+Test & 3 & \res{ph_mix3} & \res{ph_avg3} & \res{ph_best3} & \res{ph_mix3_avg} \res{ph_mix3_avg_ci} & \res{ph_mix3_best} \res{ph_mix3_best_ci} \\
+ & 6 & \res{ph_mix6} & \res{ph_avg6} & \res{ph_best6} & \res{ph_mix6_avg} \res{ph_mix6_avg_ci} & \res{ph_mix6_best} \res{ph_mix6_best_ci} \\
+ & 9 & \res{ph_mix9} & \res{ph_avg9} & \res{ph_best9} & \res{ph_mix9_avg} \res{ph_mix9_avg_ci} & \res{ph_mix9_best} \res{ph_mix9_best_ci} \\
+ & 12 & \res{ph_mix12} & \res{ph_avg12} & \res{ph_best12} & \res{ph_mix12_avg} \res{ph_mix12_avg_ci} & \res{ph_mix12_best} \res{ph_mix12_best_ci} \\
+\midrule
+Fresh & 3 & \res{ph_fr_mix3} & \res{ph_fr_avg3} & \res{ph_fr_best3} & \res{ph_fr_mix3_avg} \res{ph_fr_mix3_avg_ci} & \res{ph_fr_mix3_best} \res{ph_fr_mix3_best_ci} \\
+ & 6 & \res{ph_fr_mix6} & \res{ph_fr_avg6} & \res{ph_fr_best6} & \res{ph_fr_mix6_avg} \res{ph_fr_mix6_avg_ci} & \res{ph_fr_mix6_best} \res{ph_fr_mix6_best_ci} \\
+ & 9 & \res{ph_fr_mix9} & \res{ph_fr_avg9} & \res{ph_fr_best9} & \res{ph_fr_mix9_avg} \res{ph_fr_mix9_avg_ci} & \res{ph_fr_mix9_best} \res{ph_fr_mix9_best_ci} \\
+ & 12 & \res{ph_fr_mix12} & \res{ph_fr_avg12} & \res{ph_fr_best12} & \res{ph_fr_mix12_avg} \res{ph_fr_mix12_avg_ci} & \res{ph_fr_mix12_best} \res{ph_fr_mix12_best_ci} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Mixed-model voting teams per benchmark (accuracy in \%, post hoc): plurality over one or four answers per model (3 or 12 calls) versus SC@3 and SC@12 of each single model.}
+\label{tab:mix}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll rrrr rrrr}
+\toprule
+ & & \multicolumn{4}{c}{3 calls} & \multicolumn{4}{c}{12 calls} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Split & Benchmark & Mixed & Qwen2.5 & Gemma-2 & Qwen3 & Mixed & Qwen2.5 & Gemma-2 & Qwen3 \\
+\midrule
+Test & GSM8K & \res{ph_s_mix3_gsm8k} & \res{ph_s_sc3_qwen25-3b_gsm8k} & \res{ph_s_sc3_gemma2-2b_gsm8k} & \res{ph_s_sc3_qwen3-1.7b_gsm8k} & \res{ph_s_mix12_gsm8k} & \res{ph_s_sc12_qwen25-3b_gsm8k} & \res{ph_s_sc12_gemma2-2b_gsm8k} & \res{ph_s_sc12_qwen3-1.7b_gsm8k} \\
+ & ARC & \res{ph_s_mix3_arc} & \res{ph_s_sc3_qwen25-3b_arc} & \res{ph_s_sc3_gemma2-2b_arc} & \res{ph_s_sc3_qwen3-1.7b_arc} & \res{ph_s_mix12_arc} & \res{ph_s_sc12_qwen25-3b_arc} & \res{ph_s_sc12_gemma2-2b_arc} & \res{ph_s_sc12_qwen3-1.7b_arc} \\
+ & MMLU & \res{ph_s_mix3_mmlu} & \res{ph_s_sc3_qwen25-3b_mmlu} & \res{ph_s_sc3_gemma2-2b_mmlu} & \res{ph_s_sc3_qwen3-1.7b_mmlu} & \res{ph_s_mix12_mmlu} & \res{ph_s_sc12_qwen25-3b_mmlu} & \res{ph_s_sc12_gemma2-2b_mmlu} & \res{ph_s_sc12_qwen3-1.7b_mmlu} \\
+\midrule
+Fresh & GSM8K & \res{ph_fr_s_mix3_gsm8k} & \res{ph_fr_s_sc3_qwen25-3b_gsm8k} & \res{ph_fr_s_sc3_gemma2-2b_gsm8k} & \res{ph_fr_s_sc3_qwen3-1.7b_gsm8k} & \res{ph_fr_s_mix12_gsm8k} & \res{ph_fr_s_sc12_qwen25-3b_gsm8k} & \res{ph_fr_s_sc12_gemma2-2b_gsm8k} & \res{ph_fr_s_sc12_qwen3-1.7b_gsm8k} \\
+ & ARC & \res{ph_fr_s_mix3_arc} & \res{ph_fr_s_sc3_qwen25-3b_arc} & \res{ph_fr_s_sc3_gemma2-2b_arc} & \res{ph_fr_s_sc3_qwen3-1.7b_arc} & \res{ph_fr_s_mix12_arc} & \res{ph_fr_s_sc12_qwen25-3b_arc} & \res{ph_fr_s_sc12_gemma2-2b_arc} & \res{ph_fr_s_sc12_qwen3-1.7b_arc} \\
+ & MMLU & \res{ph_fr_s_mix3_mmlu} & \res{ph_fr_s_sc3_qwen25-3b_mmlu} & \res{ph_fr_s_sc3_gemma2-2b_mmlu} & \res{ph_fr_s_sc3_qwen3-1.7b_mmlu} & \res{ph_fr_s_mix12_mmlu} & \res{ph_fr_s_sc12_qwen25-3b_mmlu} & \res{ph_fr_s_sc12_gemma2-2b_mmlu} & \res{ph_fr_s_sc12_qwen3-1.7b_mmlu} \\
+\bottomrule
+\end{tabular}
+\end{table}
+

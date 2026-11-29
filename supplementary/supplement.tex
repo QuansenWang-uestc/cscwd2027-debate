@@ -1,0 +1,38 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textcolor{red}{\textsf{TBD}}\fi}
+\newcommand{\defres}[2]{\expandafter\def\csname res@#1\endcsname{#2}}
+\input{../manuscript/numbers}
+\begin{document}
+\title{Supplementary Material for\\ ``Vote, Debate, or Stop? A Cost-Matched Study of Collaboration among Small LLM Agents''}
+\input{../manuscript/authors}
+\maketitle
+
+\noindent Reproducibility materials: \url{https://github.com/QuansenWang-uestc/cscwd2027-debate}.
+
+This document accompanies the paper. It is released together with the code, the two pre-specified protocols (\texttt{experiments/}; the first records its timestamps in the file, the second also has a hash log), and the result files from which every number is written.
+\input{proofs}
+\section{Prompts}
+\label{sec:prompts}
+All agents use the prompts of the public code of Du et al. (2023). Line breaks are omitted below. For GSM8K the first prompt is:
+\begin{quote}\small\ttfamily\raggedright
+Can you solve the following math problem? \{question\} Explain your reasoning. Your final answer should be a single numerical number, in the form \textbackslash boxed\{answer\}, at the end of your response.
+\end{quote}
+For ARC-Challenge and MMLU the first prompt is:
+\begin{quote}\small\ttfamily\raggedright
+Can you answer the following question as accurately as possible? \{question with lettered options\} Explain your answer, putting the answer in the form (X) at the end of your response.
+\end{quote}
+In a debate round, each agent receives the latest answers of the two other agents:
+\begin{quote}\small\ttfamily\raggedright
+These are the solutions to the problem from other agents: One agent solution: ```\{answer\}``` One agent solution: ```\{answer\}``` Using the reasoning from other agents as additional advice, can you give an updated answer? Examine your solution and that other agents step by step. Put your answer in the form (X) at the end of your response.
+\end{quote}
+For GSM8K the last two sentences are replaced by:\begin{quote}\small\ttfamily\raggedright Using the solutions from other agents as additional information, can you provide your answer to the math problem? The original math problem is \{question\} Your final answer should be a single numerical number, in the form \textbackslash boxed\{answer\}, at the end of your response.\end{quote}
+\input{extra}
+\clearpage
+\input{fresh}
+\clearpage
+\input{posthoc}
+\end{document}

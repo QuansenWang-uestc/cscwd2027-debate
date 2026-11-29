@@ -1,0 +1,19 @@
+{
+ "config": {
+  "score_version": "s1",
+  "gpu_mem": 0.29,
+  "max_model_len": 4096,
+  "prefix_mc": "The answer is (",
+  "prefix_num": "The answer is",
+  "suffix_num": "."
+ },
+ "hash": "3551efa1",
+ "model": "gemma2-2b",
+ "transcript": "results/gen/gemma2-2b__gsm8k__fresh__55aa4f4eeb.jsonl.gz",
+ "n": 500,
+ "n_prompts": 1502,
+ "t_load": 17.986535787582397,
+ "total_s": 4.730141878128052,
+ "vllm": "0.34.0",
+ "finished": "2026-11-23 19:44:20"
+}

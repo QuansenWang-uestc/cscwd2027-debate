@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Mean test accuracy (\%) and calls over the nine settings at two budgets. Bold marks the best of the eight main methods. Indented rows are a fixed debate with transcript vote and design variants of the controller. A dash means that no knob setting meets the budget on development data in every setting.}
+\label{tab:abl}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l cc cc}
+\toprule
+ & \multicolumn{2}{c}{$B{=}4$} & \multicolumn{2}{c}{$B{=}6$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Acc. & Calls & Acc. & Calls \\
+\midrule
+Single agent & \res{t4_single_avg} & \res{t4_single_calls} & \res{t6_single_avg} & \res{t6_single_calls} \\
+SC@$k$ & \res{t4_sc_avg} & \res{t4_sc_calls} & \res{t6_sc_avg} & \res{t6_sc_calls} \\
+Adaptive-Consistency & \res{t4_ac_avg} & \res{t4_ac_calls} & \res{t6_ac_avg} & \res{t6_ac_calls} \\
+ESC & \res{t4_esc_avg} & \res{t4_esc_calls} & \res{t6_esc_avg} & \res{t6_esc_calls} \\
+Debate & \res{t4_debate_avg} & \res{t4_debate_calls} & \res{t6_debate_avg} & \res{t6_debate_calls} \\
+Debate, unanimity stop & \res{t4_unanimity_avg} & \res{t4_unanimity_calls} & \res{t6_unanimity_avg} & \res{t6_unanimity_calls} \\
+DOWN & \res{t4_down_avg} & \res{t4_down_calls} & \res{t6_down_avg} & \res{t6_down_calls} \\
+\midrule
+\textbf{Value-aware controller} & \res{t4_ours_avg} & \res{t4_ours_calls} & \res{t6_ours_avg} & \res{t6_ours_calls} \\
+\quad fixed debate + transcript vote & \res{abl4_debate_pool_acc} & \res{abl4_debate_pool_calls} & \res{abl6_debate_pool_acc} & \res{abl6_debate_pool_calls} \\
+\quad last-round vote (no transcript vote) & \res{abl4_ours_lastround_acc} & \res{abl4_ours_lastround_calls} & \res{abl6_ours_lastround_acc} & \res{abl6_ours_lastround_calls} \\
+\quad reliability threshold instead of value & \res{abl4_myopic_acc} & \res{abl4_myopic_calls} & \res{abl6_myopic_acc} & \res{abl6_myopic_calls} \\
+\quad always start with 3 agents & \res{abl4_ours_nostage0_acc} & \res{abl4_ours_nostage0_calls} & \res{abl6_ours_nostage0_acc} & \res{abl6_ours_nostage0_calls} \\
+\bottomrule
+\end{tabular}
+\end{table}
