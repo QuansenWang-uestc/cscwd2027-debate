@@ -1,0 +1,21 @@
+{
+ "config": {
+  "fast_version": "f1",
+  "gpu_mem": 0.29,
+  "max_model_len": 4096,
+  "prefix_mc": "The answer is (",
+  "prefix_num": "The answer is",
+  "suffix_num": ".",
+  "num_max_tokens": 24
+ },
+ "hash": "1bf01e8a",
+ "model": "smollm3-3b",
+ "dataset": "arc",
+ "split": "v4y",
+ "mode": "direct",
+ "n": 800,
+ "t_load": 38.09349822998047,
+ "total_s": 2.150573968887329,
+ "vllm": "0.34.0",
+ "finished": "2026-11-30 00:10:50"
+}

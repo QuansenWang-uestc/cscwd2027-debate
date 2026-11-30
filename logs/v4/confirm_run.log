@@ -1,0 +1,10 @@
+hash checks passed
+gsm8k n 2000
+arc n 2000
+mmlu n 2000
+B=2 CTP4 84.67 (1.50) | Best-base+ 83.68: +0.98 [+0.50, +1.47] | closest FCC 83.68: +0.98 [+0.50, +1.47] | success True
+B=3 CTP4 85.45 (2.16) | Best-base+ 84.48: +0.97 [+0.50, +1.43] | closest WV 84.53: +0.92 [+0.43, +1.40] | success True
+B=4 CTP4 85.93 (2.87) | Best-base+ 84.67: +1.27 [+0.78, +1.75] | closest WV 84.75: +1.18 [+0.67, +1.68] | success True
+B=6 CTP4 86.28 (3.34) | Best-base+ 85.27: +1.02 [+0.52, +1.52] | closest Best-base+ 85.27: +1.02 [+0.52, +1.52] | success True
+CRITERION MET
+EXIT 0

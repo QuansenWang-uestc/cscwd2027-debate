@@ -1,11 +1,37 @@
 \section{Related Work}
 \label{sec:related}
 
-\textbf{Multi-agent debate.} In multi-agent debate, LLM agents answer a question, read each other's answers, and revise them over several rounds~\cite{du2024debate}. Variants add opposing roles and a judge~\cite{liang2024divergent}, evaluate text by debate~\cite{chan2024chateval}, or reach a weighted consensus among diverse models~\cite{chen2024reconcile}. Recent CSCWD work also builds collaborating LLM agents, for example for fault tolerance~\cite{li2026roma}, voting-based entity recognition~\cite{liu2026votener}, and security challenges~\cite{tian2026ctf}. However, debate often fails to beat ensembling at the same cost~\cite{smit2024mad}. Choi et al.~\cite{choi2025debate} show that majority voting explains most of the gain attributed to debate, and that debate alone does not raise the expected correctness.
-% TRIM-CANDIDATE-2: if the paper overflows to 7 pages, delete the next line (one sentence, about one printed line).
-Unlike these works, we do not propose a new protocol.
-We ask when a team should stop, vote more, or debate more.
+\textbf{Stopping rules for sampled reasoning.} Self-consistency (SC) samples several chains of thought (CoT) and takes a majority vote~\cite{wang2023sc}. Adaptive-Consistency (AC) stops once a Beta posterior favours the leading answer~\cite{aggarwal2023adaptive}. ESC stops when a window of samples agrees~\cite{li2024esc}, and Bayesian rules give near-optimal stopping for i.i.d.\ answers~\cite{huang2026bayesstop}. RASC scores each sampled path by answer agreement and reasoning quality and stops when enough good paths agree~\cite{wan2025rasc}. Confidence-informed self-consistency (CISC) and DeepConf weight or filter the samples of one model by that model's own confidence~\cite{taubenfeld2025cisc,fu2025deepconf}, and CGES stops once a posterior over candidate answers built from these confidences is concentrated enough~\cite{aghazadeh2025cges}. All of these rules pool samples of a single model and buy only full reasoning samples. Thinkless trains one model to choose between a short answer and long reasoning~\cite{fang2025thinkless}; CTP trains no LLM.
 
-\textbf{Efficient and adaptive debate.} Some methods cut the cost per round with sparse communication~\cite{li2024sparse} or pruned messages~\cite{zhang2025agentprune}. Others decide how much to debate. DOWN~\cite{eo2025down} skips debate when the first agent is confident. Stability detection~\cite{hu2025stability} stops all questions once the vote distribution stops changing. Other controllers test judge-scored consensus sequentially~\cite{morandi2026sprt} or act once a nearest-neighbour bound on correctness is high enough~\cite{wang2026actordefer}. A matched-cost study finds that cheap signals recover little of the per-question headroom between protocols~\cite{hu2026scouting}. Most of these rules ask whether the current answer is reliable. Our controller instead asks whether the next action is worth its cost, which is the value of computation in metareasoning~\cite{russell1991meta}.
+\textbf{Collaboration among LLM agents.} In multi-agent debate, agents read and revise each other's answers~\cite{du2024debate}, and ReConcile lets diverse models reach a confidence-weighted consensus~\cite{chen2024reconcile}. At equal cost, debate rarely beats voting~\cite{smit2024mad,choi2025debate}, and adaptive variants decide from agent confidence when to debate~\cite{eo2025down} or stop debating with a sequential test on a judge's consensus score~\cite{morandi2026sprt}. EMS calls agents in order of estimated reliability and stops once the majority cannot be overturned~\cite{liu2026ems}, and DASE commits when an ensemble's deliberation reaches consensus~\cite{medina2026consensus}. Recent CSCWD papers build cooperative LLM agents for fault tolerance~\cite{li2026roma}, voting-based extraction~\cite{liu2026votener} and security tasks~\cite{tian2026ctf}. These systems fix who speaks and when to stop; CTP learns from data when the team has heard enough under a token budget.
 
-\textbf{Adaptive self-consistency.} Self-consistency takes a majority vote over independent answers~\cite{wang2023sc}. Adaptive-Consistency stops sampling once a Beta posterior favours the leading answer~\cite{aggarwal2023adaptive}, ESC stops when a window of answers agrees~\cite{li2024esc}, and Huang et al.~\cite{huang2026bayesstop} derive near-optimal Bayesian stopping rules. These rules assume i.i.d.\ answers, but debate rounds depend on earlier ones. Our tree covers voting and debate.
+\textbf{Ensembles, cascades and weighted votes.} Mixture-of-Agents and LLM-Blender fuse the outputs of several models~\cite{wang2024moa,jiang2023blender}. Cascades and routers send a query to a stronger model when a cheaper one is unsure~\cite{chen2023frugalgpt,aggarwal2023automix}. Yue et al.~\cite{yue2024cascade} escalate when a weak model's samples disagree, and agreement-based cascading (ABC) escalates when an ensemble at one level disagrees~\cite{kolawole2025abc}. Learned deferral rules decide from confidence features when a cascade should hand a query to the next model~\cite{jitkrittum2023deferral,gupta2024cascades}. Best-of-$\infty$ picks the number of samples adaptively from answer agreement and weights several LLMs in one ensemble~\cite{komiyama2026boinf}, and Li et al.\ query heterogeneous LLMs one at a time, update a belief after each answer and stop at a confidence level, for binary decisions~\cite{li2026twollms}.
+
+\textbf{Positioning.} Table~\ref{tab:pos} contrasts CTP with the closest lines of work. CTP is a learned stopping rule, like learned deferral, but it has no stronger model to defer to: peers of similar size pool their evidence. Unlike the sequential multi-LLM rules above, it buys answers without reasoning as well as CoT votes, decides after each single one, and learns from labels how much each agent and each kind of vote is worth. Unlike SC, AC, ESC and confidence-weighted voting, it values a vote by its source and its cost, and the weights are learned across models rather than read from one model's confidence.
+
+\begin{table}[t]
+\centering
+\caption{Positioning. Of these rules, only CTP also pools answers without reasoning from different agents and stops on a calibrated team posterior after each contribution. (\checkmark): ABC pools agents, the cascade of~\cite{yue2024cascade} does not.}
+\label{tab:pos}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Several & Pools & No-CoT & Adaptive & Learned \\
+Method & models & agents & votes & stopping & weights \\
+\midrule
+SC~\cite{wang2023sc}, CISC~\cite{taubenfeld2025cisc} & -- & -- & -- & -- & -- \\
+AC, ESC~\cite{aggarwal2023adaptive,li2024esc} & -- & -- & -- & \checkmark & -- \\
+RASC~\cite{wan2025rasc}, CGES~\cite{aghazadeh2025cges} & -- & -- & -- & \checkmark & -- \\
+Thinkless~\cite{fang2025thinkless} & -- & -- & \checkmark & \checkmark & \checkmark \\
+ReConcile~\cite{chen2024reconcile}, MoA~\cite{wang2024moa} & \checkmark & \checkmark & -- & -- & -- \\
+LLM-Blender~\cite{jiang2023blender} & \checkmark & \checkmark & -- & -- & \checkmark \\
+Cascade~\cite{yue2024cascade}, ABC~\cite{kolawole2025abc} & \checkmark & (\checkmark) & -- & \checkmark & -- \\
+EMS~\cite{liu2026ems}, DASE~\cite{medina2026consensus} & \checkmark & \checkmark & -- & \checkmark & -- \\
+Best-of-$\infty$~\cite{komiyama2026boinf}, \cite{li2026twollms} & \checkmark & \checkmark & -- & \checkmark & \checkmark \\
+Deferral~\cite{jitkrittum2023deferral,gupta2024cascades} & \checkmark & -- & -- & \checkmark & \checkmark \\
+FrugalGPT~\cite{chen2023frugalgpt} & \checkmark & -- & -- & \checkmark & \checkmark \\
+\textbf{CTP (ours)} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}

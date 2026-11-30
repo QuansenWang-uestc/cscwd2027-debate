@@ -1,0 +1,1 @@
+f6a1122aaad3be953c39eba1acbf3430072b2e41c8d83e5e1e53ae667f9a30ca  sha256 of the first 19265 bytes of experiments/prespec_v4.md, recorded 2026-11-29 23:33:00 CST

@@ -1,0 +1,32 @@
+{
+ "config": {
+  "model": "gemma2-2b",
+  "dataset": "arc",
+  "split": "heldout",
+  "limit": 0,
+  "n_agents": 3,
+  "rounds": 1,
+  "n_sc": 12,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 512,
+  "max_model_len": 8192,
+  "prompt_version": "du2023-v1",
+  "seed_base": 20261119,
+  "data_version": "v3-heldout-sealed",
+  "kv_cache_dtype": "auto",
+  "gpu_mem": 0.29
+ },
+ "hash": "d2ff4c4fe9",
+ "path": "/home/zyc/auto/research/2026-11-19_cscwd27_debate/results/v3/gen/gemma2-2b__arc__heldout__d2ff4c4fe9.jsonl.gz",
+ "timing": {
+  "load_s": 30.330311059951782,
+  "round0_s": 440.3126060962677,
+  "shared_process": true
+ },
+ "n": 800,
+ "vllm": "0.34.0",
+ "torch": "2.14.0+cu130",
+ "finished": "2026-11-28 23:57:25",
+ "total_s": 443.04875564575195
+}

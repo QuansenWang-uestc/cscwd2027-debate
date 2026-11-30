@@ -1,0 +1,32 @@
+{
+ "config": {
+  "model": "qwen3-1.7b",
+  "dataset": "gsm8k",
+  "split": "v4y",
+  "limit": 0,
+  "n_agents": 3,
+  "rounds": 1,
+  "n_sc": 12,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 512,
+  "max_model_len": 8192,
+  "prompt_version": "du2023-v1",
+  "seed_base": 20261119,
+  "data_version": "v3-heldout-sealed",
+  "kv_cache_dtype": "auto",
+  "gpu_mem": 0.29
+ },
+ "hash": "2211022e05",
+ "path": "/home/zyc/auto/research/2026-11-19_cscwd27_debate/results/v4/gen/qwen3-1.7b__gsm8k__v4y__2211022e05.jsonl.gz",
+ "timing": {
+  "load_s": 15.527593851089478,
+  "round0_s": 131.64300060272217,
+  "shared_process": true
+ },
+ "n": 800,
+ "vllm": "0.34.0",
+ "torch": "2.14.0+cu130",
+ "finished": "2026-11-29 23:19:29",
+ "total_s": 148.15486979484558
+}

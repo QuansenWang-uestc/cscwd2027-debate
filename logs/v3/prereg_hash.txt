@@ -1,0 +1,1 @@
+2026-11-29 13:50:53 CST sha256 610237fb5f6e50bbe42dedb72428e51131cb10332829b5143d7619f9ec0b0639 experiments/preregistration_v3.md (sections 1-10, before unsealing)

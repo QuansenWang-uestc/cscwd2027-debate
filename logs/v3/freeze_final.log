@@ -1,0 +1,7 @@
+gsm8k done 22 s
+arc done 1336 s
+mmlu done 86 s
+B=2 best-per-task={'gsm8k': 'AC-team', 'arc': 'Fast-best', 'mmlu': 'Fast-team'} dev=75.7 strongest=AC-team CTP=77.6 CTP-GBM=77.6 CTP-LR=77.4 CTP-noStop=75.6 CTP-noFast=74.5 AC-team=73.1 AC-single=73.0 SC-team=72.6 SC-single=72.6 Fast-team=52.4 Fast-best=52.2
+B=3 best-per-task={'gsm8k': 'SC-team', 'arc': 'Fast-best', 'mmlu': 'SC-team'} dev=77.1 strongest=SC-team CTP=78.9 CTP-GBM=78.8 CTP-LR=78.3 CTP-noFast=77.3 CTP-noStop=77.2 SC-team=76.8 Gate-AC=74.8 AC-single=74.2 SC-single=73.8 AC-team=73.1 Fast-team=52.4 Fast-best=52.2
+B=4 best-per-task={'gsm8k': 'ESC-team', 'arc': 'Gate-AC', 'mmlu': 'SC-team'} dev=78.3 strongest=AC-team CTP=80.2 CTP-GBM=80.0 CTP-LR=79.6 CTP-noFast=78.6 CTP-noStop=77.2 AC-team=77.0 SC-team=76.8 AC-single=75.7 ESC-single=75.5 Gate-AC=74.9 SC-single=74.7 Fast-team=52.4 Fast-best=52.2
+B=6 best-per-task={'gsm8k': 'AC-single', 'arc': 'AC-team', 'mmlu': 'AC-team'} dev=79.1 strongest=AC-team CTP=80.5 CTP-GBM=80.2 CTP-LR=79.9 CTP-fast=79.7 CTP-noFast=79.2 CTP-noStop=79.0 AC-team=79.0 ESC-team=78.6 Gate-AC=78.0 SC-team=77.6 AC-single=76.1 ESC-single=76.0 SC-single=75.5 Fast-team=52.4 Fast-best=52.2

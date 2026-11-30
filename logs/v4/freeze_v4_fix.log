@@ -1,0 +1,23 @@
+gsm8k V3F 49 s
+gsm8k V3S 81 s
+gsm8k SGL 93 s
+gsm8k V3Sc 121 s
+gsm8k SGLc 144 s
+arc F1 211 s
+arc S 239 s
+arc V3F 274 s
+arc V3S 293 s
+arc F1c 353 s
+arc Sc 388 s
+mmlu F1 444 s
+mmlu S 465 s
+mmlu V3F 515 s
+mmlu V3S 538 s
+mmlu F1c 608 s
+mmlu Sc 658 s
+B=2: CTP4 dev 80.77 knobs [('V3Sc', None, 0.86, 12, 1.0), ('F1c', 0.86, 0.92, 12, 1.0), ('F1c', 0.64, 0.58, 6, 1.0)] | best per task {'gsm8k': 'AC-team', 'arc': 'FCC', 'mmlu': 'FCC'} 78.91 | strongest FCC 78.91
+B=3: CTP4 dev 81.51 knobs [('V3S', None, 0.9, 6, 1.0), ('F1c', 0.86, 0.98, 12, 1.0), ('F1c', 0.84, 0.62, 6, 1.0)] | best per task {'gsm8k': 'WV', 'arc': 'FCC', 'mmlu': 'WV'} 80.61 | strongest WV 80.41
+B=4: CTP4 dev 82.01 knobs [('V3S', None, 0.92, 12, 1.0), ('F1c', 0.86, 0.98, 12, 1.0), ('F1c', 0.82, 0.82, 6, 1.0)] | best per task {'gsm8k': 'WV', 'arc': 'FCC', 'mmlu': 'WV'} 80.87 | strongest WV 80.71
+B=6: CTP4 dev 82.21 knobs [('SGLc', None, 0.96, 12, 1.0), ('F1c', 0.86, 0.98, 12, 1.0), ('F1c', 0.84, 0.86, 6, 1.0)] | best per task {'gsm8k': 'AC-single', 'arc': 'FCC', 'mmlu': 'CISC'} 81.19 | strongest WV 80.94
+wrote results/v4/frozen_v4.json 674 s
+EXIT 0

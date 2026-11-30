@@ -1,0 +1,32 @@
+{
+ "config": {
+  "model": "smollm3-3b",
+  "dataset": "mmlu",
+  "split": "heldout",
+  "limit": 0,
+  "n_agents": 3,
+  "rounds": 1,
+  "n_sc": 12,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "max_tokens": 512,
+  "max_model_len": 8192,
+  "prompt_version": "du2023-v1",
+  "seed_base": 20261119,
+  "data_version": "v3-teamb",
+  "kv_cache_dtype": "auto",
+  "gpu_mem": 0.29
+ },
+ "hash": "bfbc8cf8aa",
+ "path": "/home/zyc/auto/research/2026-11-19_cscwd27_debate/results/v4/teamb/gen/smollm3-3b__mmlu__heldout__bfbc8cf8aa.jsonl.gz",
+ "timing": {
+  "load_s": 41.75317072868347,
+  "round0_s": 276.4879949092865,
+  "shared_process": true
+ },
+ "n": 800,
+ "vllm": "0.34.0",
+ "torch": "2.14.0+cu130",
+ "finished": "2026-11-29 23:59:02",
+ "total_s": 320.59753346443176
+}

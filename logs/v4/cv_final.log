@@ -1,0 +1,26 @@
+gsm8k V3F done 2 s
+gsm8k V3S done 2 s
+gsm8k SGL done 2 s
+gsm8k V3Sc done 2 s
+gsm8k SGLc done 2 s
+arc F1 done 5 s
+arc S done 5 s
+arc V3F done 5 s
+arc V3S done 5 s
+arc F1c done 5 s
+arc Sc done 5 s
+mmlu F1 done 7 s
+mmlu S done 7 s
+mmlu V3F done 7 s
+mmlu V3S done 8 s
+mmlu F1c done 9 s
+mmlu Sc done 9 s
+B=2: CTP4 80.16 (1.84) | CTP3 78.74 d=[1.41, 0.92, 1.98] | Best-base+ 78.70 d=[1.45, 0.88, 2.01] | FCC 78.70 d=[1.45, 0.88, 2.01] | WV 78.02 d=[2.14, 1.46, 2.78] | Gate+ 77.41 d=[2.74, 2.04, 3.43]
+     variants: CTP4-V3S:74.97 | per task CTP4 {'gsm8k': 89.6, 'arc': 85.5, 'mmlu': 65.4} BB+ {'gsm8k': 87.1, 'arc': 85.2, 'mmlu': 63.8}
+B=3: CTP4 81.01 (2.54) | CTP3 81.16 d=[-0.15, -0.56, 0.23] | WV 80.19 d=[0.82, 0.22, 1.45] | Best-base+ 79.89 d=[1.12, 0.58, 1.68] | FCC 79.24 d=[1.77, 1.09, 2.4] | Gate+ 78.43 d=[2.58, 1.78, 3.35]
+     variants: CTP4-V3S:79.41 | per task CTP4 {'gsm8k': 91.4, 'arc': 85.6, 'mmlu': 66.0} BB+ {'gsm8k': 91.6, 'arc': 84.4, 'mmlu': 63.7}
+B=4: CTP4 81.33 (3.05) | CTP3 81.29 d=[0.03, -0.38, 0.45] | WV 80.47 d=[0.86, 0.23, 1.5] | FCC 80.26 d=[1.07, 0.43, 1.69] | Best-base+ 79.93 d=[1.4, 0.82, 2.0] | Gate+ 79.76 d=[1.56, 0.83, 2.31]
+     variants: CTP4-V3S:80.36 | per task CTP4 {'gsm8k': 91.9, 'arc': 85.6, 'mmlu': 66.5} BB+ {'gsm8k': 91.5, 'arc': 84.4, 'mmlu': 63.8}
+B=6: CTP4 81.90 (3.94) | CTP3 81.35 d=[0.55, 0.03, 1.08] | WV 80.70 d=[1.2, 0.53, 1.85] | FCC 80.67 d=[1.23, 0.53, 1.9] | Best-base+ 80.62 d=[1.28, 0.67, 1.89] | AC-team 80.37 d=[1.53, 0.77, 2.3]
+     variants: CTP4-V3F:80.51 CTP4-V3S:80.72 | per task CTP4 {'gsm8k': 92.6, 'arc': 85.6, 'mmlu': 67.5} BB+ {'gsm8k': 91.9, 'arc': 84.7, 'mmlu': 65.3}
+done 32 s

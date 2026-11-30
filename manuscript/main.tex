@@ -16,14 +16,15 @@
 \input{numbers}
 
 \begin{document}
-\title{Vote, Debate, or Stop? A Cost-Matched Study of\\ Collaboration among Small LLM Agents}
+\bstctlcite{IEEEexample:BSTcontrol}
+\title{Calibrated Team Posteriors: Knowing When a Team\\ of Small LLM Agents Has Heard Enough}
 \input{authors}
 \maketitle
 \begin{abstract}
-Teams of small open LLM agents can vote over independent answers or debate, and every extra agent or round costs a model call. We ask which action pays off under a fixed budget of calls. We cast collaboration as a decision tree over stopping, voting, and debating, and compare all rules on the same model outputs. We study three open models with 1.7B--3B parameters on GSM8K, ARC-Challenge, and MMLU. At equal calls, a vote over six independent answers beats one debate round in \res{nset_d1_lt_v6_w} of nine settings (\res{node_v6}\% vs.\ \res{node_d1}\%). Voting over the whole debate transcript recovers most of this gap (\res{gain_pool_d1} points). The three initial answers agree on \res{unan3}\% of questions, and a per-question oracle reaches its ceiling of \res{oracle_B2}\% within two calls on average, so the headroom lies in choosing the answer rather than in spending more calls. We also give a value-aware controller that is provably budget-optimal and monotone under its estimated model. At six calls per question, it is comparable to Adaptive-Consistency (\res{d6_best_base} points, 95\% CI \res{d6_best_base_ci}) and beats DOWN and unanimity-stopped debate. These results replicate on \res{fr_n_total} fresh questions and hold for teams of three agents that share one small model. For such teams, we recommend sampling three answers, stopping when they agree, and otherwise voting, over the whole transcript whenever the agents debate.
+Teams of small open LLM agents answer more reliably than their members, but every call costs tokens. Self-consistency and Adaptive-Consistency count repeated chain-of-thought (CoT) answers alike. In a heterogeneous team this wastes budget: agreement between two models is stronger evidence than a model repeating itself, and an answer without reasoning is cheap and often right on multiple choice. We propose Calibrated Team Posteriors (CTP). After every contribution, one cheap fast vote or one CoT vote, a scorer fitted on development data maps the cross-agent evidence for each candidate answer to a calibrated posterior; the team stops once the top posterior passes a threshold and returns its argmax. With three 1.7B--3B models on GSM8K, ARC and MMLU, one pre-specified run on \res{ho_n_total} sealed fresh questions shows that with two CoT calls per question CTP is as accurate as the best tuned baseline with four, at \res{x2_ratio}\% of its tokens. On the equal-weight average over the three tasks, CTP beats each of thirteen tuned baselines that fit the budget, including a fast-confidence cascade and a weighted vote that use the same labels, by \res{hoB2_close_d} and \res{hoB4_close_d} points over the closest one at budgets of two and four CoT calls (95\% CIs \res{hoB2_close_ci} and \res{hoB4_close_ci}). The gain is largest on MMLU, holds when only output tokens are counted and, post hoc, with a second team. CTP lets collaborative systems of small local models settle easy requests with one cheap vote.
 \end{abstract}
 \begin{IEEEkeywords}
-multi-agent collaboration, large language models, multi-agent debate, optimal stopping, budget allocation
+multi-agent collaboration, large language models, heterogeneous agent teams, adaptive stopping, calibration
 \end{IEEEkeywords}
 \input{intro}
 \input{related}
@@ -33,6 +34,7 @@ multi-agent collaboration, large language models, multi-agent debate, optimal st
 \input{guidance}
 \input{conclusion}
 \section*{Acknowledgment}
+% [Funding: insert grant details here, or delete this line.]
 The authors used Claude (Anthropic) to assist with writing code, plotting figures, and polishing the manuscript. All other work was completed by the human authors, who reviewed and verified all content and take full responsibility for it.
 
 \bibliographystyle{IEEEtran}

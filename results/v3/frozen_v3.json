@@ -1,0 +1,1148 @@
+{
+ "created": "2026-11-29 00:54:10 CST",
+ "tasks": {
+  "gsm8k": {
+   "order": [
+    0,
+    2,
+    1
+   ],
+   "fast_member": 0,
+   "cot1": 339.783,
+   "n": 1000
+  },
+  "arc": {
+   "order": [
+    1,
+    2,
+    0
+   ],
+   "fast_member": 0,
+   "cot1": 298.7052752293578,
+   "n": 872
+  },
+  "mmlu": {
+   "order": [
+    1,
+    0,
+    2
+   ],
+   "fast_member": 0,
+   "cot1": 389.199,
+   "n": 1000
+  }
+ },
+ "budgets": {
+  "2": {
+   "best_per_task": {
+    "gsm8k": "AC-team",
+    "arc": "Fast-best",
+    "mmlu": "Fast-team"
+   },
+   "best_per_task_dev": 0.7573669724770643,
+   "knobs": {
+    "gsm8k": {
+     "AC-single": 0.5,
+     "AC-team": 0.5,
+     "CTP": [
+      "slow",
+      0.86,
+      6
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.84,
+      8
+     ],
+     "CTP-LR": [
+      "slow",
+      0.88,
+      6
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.86,
+      6
+     ],
+     "CTP-noStop": [
+      "slow",
+      1
+     ],
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "SC-single": 1,
+     "SC-team": 1
+    },
+    "arc": {
+     "AC-single": 0.5,
+     "AC-team": 0.5,
+     "CTP": [
+      "fast",
+      0.72,
+      8
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.72,
+      8
+     ],
+     "CTP-LR": [
+      "fast",
+      0.68,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.72,
+      8
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.9,
+      3
+     ],
+     "CTP-noStop": [
+      "fast",
+      0
+     ],
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 2,
+     "SC-team": 1
+    },
+    "mmlu": {
+     "AC-single": 0.5,
+     "AC-team": 0.5,
+     "CTP": [
+      "fast",
+      0.46,
+      8
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.42,
+      6
+     ],
+     "CTP-LR": [
+      "fast",
+      0.52,
+      4
+     ],
+     "CTP-fast": [
+      "fast",
+      0.46,
+      8
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.76,
+      3
+     ],
+     "CTP-noStop": [
+      "fast",
+      0
+     ],
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 2,
+     "SC-team": 2
+    }
+   },
+   "names": [
+    "SC-single",
+    "AC-single",
+    "SC-team",
+    "AC-team",
+    "Fast-best",
+    "Fast-team",
+    "CTP",
+    "CTP-noFast",
+    "CTP-LR",
+    "CTP-GBM",
+    "CTP-noStop"
+   ],
+   "dev_acc": {
+    "gsm8k": {
+     "AC-single": 0.843,
+     "AC-team": 0.843,
+     "CTP": 0.862,
+     "CTP-GBM": 0.856,
+     "CTP-LR": 0.862,
+     "CTP-noFast": 0.862,
+     "CTP-noStop": 0.842,
+     "Fast-best": 0.146,
+     "Fast-team": 0.151,
+     "SC-single": 0.842,
+     "SC-team": 0.842
+    },
+    "arc": {
+     "AC-single": 0.7545871559633027,
+     "AC-team": 0.7568807339449541,
+     "CTP": 0.841743119266055,
+     "CTP-GBM": 0.8520642201834863,
+     "CTP-LR": 0.8405963302752294,
+     "CTP-fast": 0.841743119266055,
+     "CTP-noFast": 0.7729357798165137,
+     "CTP-noStop": 0.8211009174311926,
+     "Fast-best": 0.8211009174311926,
+     "Fast-team": 0.8142201834862385,
+     "Gate-AC": 0.7786697247706422,
+     "SC-single": 0.7511467889908257,
+     "SC-team": 0.7465596330275229
+    },
+    "mmlu": {
+     "AC-single": 0.591,
+     "AC-team": 0.594,
+     "CTP": 0.625,
+     "CTP-GBM": 0.619,
+     "CTP-LR": 0.618,
+     "CTP-fast": 0.625,
+     "CTP-noFast": 0.599,
+     "CTP-noStop": 0.606,
+     "Fast-best": 0.598,
+     "Fast-team": 0.608,
+     "Gate-AC": 0.605,
+     "SC-single": 0.585,
+     "SC-team": 0.59
+    }
+   },
+   "dev_cost": {
+    "gsm8k": {
+     "AC-single": 401.691,
+     "AC-team": 401.64,
+     "CTP": 646.268,
+     "CTP-GBM": 538.912,
+     "CTP-LR": 654.659,
+     "CTP-noFast": 646.268,
+     "CTP-noStop": 400.774,
+     "Fast-best": 117.854,
+     "Fast-team": 328.733,
+     "SC-single": 400.774,
+     "SC-team": 400.774
+    },
+    "arc": {
+     "AC-single": 299.29128440366975,
+     "AC-team": 297.61238532110093,
+     "CTP": 479.7052752293578,
+     "CTP-GBM": 498.2786697247706,
+     "CTP-LR": 443.2442660550459,
+     "CTP-fast": 479.7052752293578,
+     "CTP-noFast": 375.6066513761468,
+     "CTP-noStop": 319.7144495412844,
+     "Fast-best": 118.09747706422019,
+     "Fast-team": 319.7144495412844,
+     "Gate-AC": 418.9655963302752,
+     "SC-single": 588.3428899082569,
+     "SC-team": 294.2282110091743
+    },
+    "mmlu": {
+     "AC-single": 412.264,
+     "AC-team": 419.262,
+     "CTP": 675.469,
+     "CTP-GBM": 634.963,
+     "CTP-LR": 704.176,
+     "CTP-fast": 675.469,
+     "CTP-noFast": 724.71,
+     "CTP-noStop": 447.828,
+     "Fast-best": 160.908,
+     "Fast-team": 447.828,
+     "Gate-AC": 685.968,
+     "SC-single": 762.897,
+     "SC-team": 733.264
+    }
+   },
+   "pooled_dev": {
+    "SC-single": 0.7260489296636085,
+    "AC-single": 0.7295290519877676,
+    "SC-team": 0.7261865443425076,
+    "AC-team": 0.7312935779816514,
+    "Fast-best": 0.5217003058103975,
+    "Fast-team": 0.5244067278287462,
+    "CTP": 0.7762477064220183,
+    "CTP-noFast": 0.7446452599388378,
+    "CTP-LR": 0.7735321100917432,
+    "CTP-GBM": 0.7756880733944955,
+    "CTP-noStop": 0.7563669724770642
+   },
+   "strongest": "AC-team"
+  },
+  "3": {
+   "best_per_task": {
+    "gsm8k": "SC-team",
+    "arc": "Fast-best",
+    "mmlu": "SC-team"
+   },
+   "best_per_task_dev": 0.7713669724770642,
+   "knobs": {
+    "gsm8k": {
+     "AC-single": 0.5,
+     "AC-team": 0.5,
+     "CTP": [
+      "slow",
+      0.88,
+      4
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.86,
+      4
+     ],
+     "CTP-LR": [
+      "slow",
+      0.9,
+      4
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.88,
+      4
+     ],
+     "CTP-noStop": [
+      "slow",
+      3
+     ],
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 2,
+     "SC-team": 3
+    },
+    "arc": {
+     "AC-single": 0.85,
+     "AC-team": 0.5,
+     "CTP": [
+      "fast",
+      0.92,
+      8
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.82,
+      12
+     ],
+     "CTP-LR": [
+      "fast",
+      0.68,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.92,
+      8
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.96,
+      3
+     ],
+     "CTP-noStop": [
+      "fast",
+      1
+     ],
+     "ESC-single": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.75,
+     "SC-single": 3,
+     "SC-team": 3
+    },
+    "mmlu": {
+     "AC-single": 0.85,
+     "AC-team": 0.5,
+     "CTP": [
+      "fast",
+      0.68,
+      3
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.7,
+      3
+     ],
+     "CTP-LR": [
+      "fast",
+      0.7,
+      4
+     ],
+     "CTP-fast": [
+      "fast",
+      0.68,
+      3
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.78,
+      3
+     ],
+     "CTP-noStop": [
+      "slow",
+      3
+     ],
+     "ESC-single": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 3,
+     "SC-team": 3
+    }
+   },
+   "names": [
+    "SC-single",
+    "AC-single",
+    "SC-team",
+    "AC-team",
+    "Fast-best",
+    "Fast-team",
+    "Gate-AC",
+    "CTP",
+    "CTP-noFast",
+    "CTP-LR",
+    "CTP-GBM",
+    "CTP-noStop"
+   ],
+   "dev_acc": {
+    "gsm8k": {
+     "AC-single": 0.843,
+     "AC-team": 0.843,
+     "CTP": 0.871,
+     "CTP-GBM": 0.872,
+     "CTP-LR": 0.871,
+     "CTP-noFast": 0.871,
+     "CTP-noStop": 0.861,
+     "Fast-best": 0.146,
+     "Fast-team": 0.151,
+     "Gate-AC": 0.82,
+     "SC-single": 0.843,
+     "SC-team": 0.861
+    },
+    "arc": {
+     "AC-single": 0.7752293577981652,
+     "AC-team": 0.7568807339449541,
+     "CTP": 0.8543577981651376,
+     "CTP-GBM": 0.8577981651376146,
+     "CTP-LR": 0.8405963302752294,
+     "CTP-fast": 0.8543577981651376,
+     "CTP-noFast": 0.8188073394495413,
+     "CTP-noStop": 0.8256880733944955,
+     "ESC-single": 0.7729357798165137,
+     "Fast-best": 0.8211009174311926,
+     "Fast-team": 0.8142201834862385,
+     "Gate-AC": 0.8188073394495413,
+     "SC-single": 0.768348623853211,
+     "SC-team": 0.8107798165137615
+    },
+    "mmlu": {
+     "AC-single": 0.608,
+     "AC-team": 0.594,
+     "CTP": 0.642,
+     "CTP-GBM": 0.633,
+     "CTP-LR": 0.637,
+     "CTP-fast": 0.642,
+     "CTP-noFast": 0.629,
+     "CTP-noStop": 0.629,
+     "ESC-single": 0.606,
+     "Fast-best": 0.598,
+     "Fast-team": 0.608,
+     "Gate-AC": 0.605,
+     "SC-single": 0.604,
+     "SC-team": 0.632
+    }
+   },
+   "dev_cost": {
+    "gsm8k": {
+     "AC-single": 401.691,
+     "AC-team": 401.64,
+     "CTP": 910.329,
+     "CTP-GBM": 910.329,
+     "CTP-LR": 913.094,
+     "CTP-noFast": 910.329,
+     "CTP-noStop": 1019.349,
+     "Fast-best": 117.854,
+     "Fast-team": 328.733,
+     "Gate-AC": 715.836,
+     "SC-single": 803.096,
+     "SC-team": 1019.349
+    },
+    "arc": {
+     "AC-single": 701.2327981651376,
+     "AC-team": 297.61238532110093,
+     "CTP": 872.184633027523,
+     "CTP-GBM": 763.8876146788991,
+     "CTP-LR": 443.2442660550459,
+     "CTP-fast": 872.184633027523,
+     "CTP-noFast": 706.6215596330276,
+     "CTP-noStop": 613.9426605504588,
+     "ESC-single": 676.5344036697247,
+     "Fast-best": 118.09747706422019,
+     "Fast-team": 319.7144495412844,
+     "Gate-AC": 849.9116972477065,
+     "SC-single": 881.7729357798165,
+     "SC-team": 896.1158256880734
+    },
+    "mmlu": {
+     "AC-single": 1149.858,
+     "AC-team": 419.262,
+     "CTP": 979.094,
+     "CTP-GBM": 1039.253,
+     "CTP-LR": 1120.821,
+     "CTP-fast": 979.094,
+     "CTP-noFast": 945.535,
+     "CTP-noStop": 1167.597,
+     "ESC-single": 1103.644,
+     "Fast-best": 160.908,
+     "Fast-team": 447.828,
+     "Gate-AC": 685.968,
+     "SC-single": 1146.449,
+     "SC-team": 1167.597
+    }
+   },
+   "pooled_dev": {
+    "SC-single": 0.7384495412844037,
+    "AC-single": 0.7420764525993885,
+    "SC-team": 0.7679266055045871,
+    "AC-team": 0.7312935779816514,
+    "Fast-best": 0.5217003058103975,
+    "Fast-team": 0.5244067278287462,
+    "Gate-AC": 0.7479357798165137,
+    "CTP": 0.7891192660550459,
+    "CTP-noFast": 0.7729357798165138,
+    "CTP-LR": 0.7828654434250765,
+    "CTP-GBM": 0.7875993883792048,
+    "CTP-noStop": 0.7718960244648319
+   },
+   "strongest": "SC-team"
+  },
+  "4": {
+   "best_per_task": {
+    "gsm8k": "ESC-team",
+    "arc": "Gate-AC",
+    "mmlu": "SC-team"
+   },
+   "best_per_task_dev": 0.7834159021406729,
+   "knobs": {
+    "gsm8k": {
+     "AC-single": 0.8,
+     "AC-team": 0.8,
+     "CTP": [
+      "slow",
+      0.88,
+      8
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.86,
+      8
+     ],
+     "CTP-LR": [
+      "slow",
+      0.9,
+      8
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.88,
+      8
+     ],
+     "CTP-noStop": [
+      "slow",
+      3
+     ],
+     "ESC-single": 2,
+     "ESC-team": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 3,
+     "SC-team": 3
+    },
+    "arc": {
+     "AC-single": 0.85,
+     "AC-team": 0.8,
+     "CTP": [
+      "fast",
+      0.94,
+      12
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.82,
+      12
+     ],
+     "CTP-LR": [
+      "fast",
+      0.68,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.94,
+      12
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.96,
+      3
+     ],
+     "CTP-noStop": [
+      "fast",
+      2
+     ],
+     "ESC-single": 3,
+     "ESC-team": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.85,
+     "SC-single": 3,
+     "SC-team": 3
+    },
+    "mmlu": {
+     "AC-single": 0.85,
+     "AC-team": 0.5,
+     "CTP": [
+      "fast",
+      0.68,
+      6
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.88,
+      6
+     ],
+     "CTP-LR": [
+      "fast",
+      0.68,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.68,
+      6
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.84,
+      6
+     ],
+     "CTP-noStop": [
+      "slow",
+      3
+     ],
+     "ESC-single": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.5,
+     "SC-single": 3,
+     "SC-team": 3
+    }
+   },
+   "names": [
+    "SC-single",
+    "AC-single",
+    "ESC-single",
+    "SC-team",
+    "AC-team",
+    "Fast-best",
+    "Fast-team",
+    "Gate-AC",
+    "CTP",
+    "CTP-noFast",
+    "CTP-LR",
+    "CTP-GBM",
+    "CTP-noStop"
+   ],
+   "dev_acc": {
+    "gsm8k": {
+     "AC-single": 0.889,
+     "AC-team": 0.894,
+     "CTP": 0.898,
+     "CTP-GBM": 0.897,
+     "CTP-LR": 0.898,
+     "CTP-noFast": 0.898,
+     "CTP-noStop": 0.861,
+     "ESC-single": 0.886,
+     "ESC-team": 0.896,
+     "Fast-best": 0.146,
+     "Fast-team": 0.151,
+     "Gate-AC": 0.82,
+     "SC-single": 0.87,
+     "SC-team": 0.861
+    },
+    "arc": {
+     "AC-single": 0.7752293577981652,
+     "AC-team": 0.8211009174311926,
+     "CTP": 0.8600917431192661,
+     "CTP-GBM": 0.8577981651376146,
+     "CTP-LR": 0.8405963302752294,
+     "CTP-fast": 0.8600917431192661,
+     "CTP-noFast": 0.8188073394495413,
+     "CTP-noStop": 0.8268348623853211,
+     "ESC-single": 0.7740825688073395,
+     "ESC-team": 0.8176605504587156,
+     "Fast-best": 0.8211009174311926,
+     "Fast-team": 0.8142201834862385,
+     "Gate-AC": 0.8222477064220184,
+     "SC-single": 0.768348623853211,
+     "SC-team": 0.8107798165137615
+    },
+    "mmlu": {
+     "AC-single": 0.608,
+     "AC-team": 0.594,
+     "CTP": 0.648,
+     "CTP-GBM": 0.645,
+     "CTP-LR": 0.65,
+     "CTP-fast": 0.648,
+     "CTP-noFast": 0.642,
+     "CTP-noStop": 0.629,
+     "ESC-single": 0.606,
+     "Fast-best": 0.598,
+     "Fast-team": 0.608,
+     "Gate-AC": 0.605,
+     "SC-single": 0.604,
+     "SC-team": 0.632
+    }
+   },
+   "dev_cost": {
+    "gsm8k": {
+     "AC-single": 1247.157,
+     "AC-team": 1238.605,
+     "CTP": 1186.728,
+     "CTP-GBM": 1191.924,
+     "CTP-LR": 1214.141,
+     "CTP-noFast": 1186.728,
+     "CTP-noStop": 1019.349,
+     "ESC-single": 1229.836,
+     "ESC-team": 1270.804,
+     "Fast-best": 117.854,
+     "Fast-team": 328.733,
+     "Gate-AC": 715.836,
+     "SC-single": 1207.065,
+     "SC-team": 1019.349
+    },
+    "arc": {
+     "AC-single": 701.2327981651376,
+     "AC-team": 1098.9621559633028,
+     "CTP": 1194.2454128440368,
+     "CTP-GBM": 763.8876146788991,
+     "CTP-LR": 443.2442660550459,
+     "CTP-fast": 1194.2454128440368,
+     "CTP-noFast": 706.6215596330276,
+     "CTP-noStop": 922.6892201834862,
+     "ESC-single": 1080.5894495412845,
+     "ESC-team": 1056.1525229357799,
+     "Fast-best": 118.09747706422019,
+     "Fast-team": 319.7144495412844,
+     "Gate-AC": 1043.5493119266055,
+     "SC-single": 881.7729357798165,
+     "SC-team": 896.1158256880734
+    },
+    "mmlu": {
+     "AC-single": 1149.858,
+     "AC-team": 419.262,
+     "CTP": 1363.493,
+     "CTP-GBM": 1516.844,
+     "CTP-LR": 1480.548,
+     "CTP-fast": 1363.493,
+     "CTP-noFast": 1490.04,
+     "CTP-noStop": 1167.597,
+     "ESC-single": 1103.644,
+     "Fast-best": 160.908,
+     "Fast-team": 447.828,
+     "Gate-AC": 685.968,
+     "SC-single": 1146.449,
+     "SC-team": 1167.597
+    }
+   },
+   "pooled_dev": {
+    "SC-single": 0.7474495412844037,
+    "AC-single": 0.7574097859327217,
+    "ESC-single": 0.7553608562691131,
+    "SC-team": 0.7679266055045871,
+    "AC-team": 0.7697003058103976,
+    "Fast-best": 0.5217003058103975,
+    "Fast-team": 0.5244067278287462,
+    "Gate-AC": 0.7490825688073395,
+    "CTP": 0.8020305810397553,
+    "CTP-noFast": 0.7862691131498472,
+    "CTP-LR": 0.7961987767584099,
+    "CTP-GBM": 0.7999327217125383,
+    "CTP-noStop": 0.7722782874617736
+   },
+   "strongest": "AC-team"
+  },
+  "6": {
+   "best_per_task": {
+    "gsm8k": "AC-single",
+    "arc": "AC-team",
+    "mmlu": "AC-team"
+   },
+   "best_per_task_dev": 0.7912782874617738,
+   "knobs": {
+    "gsm8k": {
+     "AC-single": 0.9,
+     "AC-team": 0.8,
+     "CTP": [
+      "slow",
+      0.88,
+      8
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.96,
+      8
+     ],
+     "CTP-LR": [
+      "slow",
+      0.96,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.8,
+      6
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.88,
+      8
+     ],
+     "CTP-noStop": [
+      "slow",
+      5
+     ],
+     "ESC-single": 3,
+     "ESC-team": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.8,
+     "SC-single": 5,
+     "SC-team": 5
+    },
+    "arc": {
+     "AC-single": 0.85,
+     "AC-team": 0.9,
+     "CTP": [
+      "fast",
+      0.94,
+      12
+     ],
+     "CTP-GBM": [
+      "fast",
+      0.82,
+      12
+     ],
+     "CTP-LR": [
+      "fast",
+      0.98,
+      12
+     ],
+     "CTP-fast": [
+      "fast",
+      0.94,
+      12
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.98,
+      12
+     ],
+     "CTP-noStop": [
+      "fast",
+      4
+     ],
+     "ESC-single": 3,
+     "ESC-team": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.9,
+     "SC-single": 6,
+     "SC-team": 3
+    },
+    "mmlu": {
+     "AC-single": 0.85,
+     "AC-team": 0.85,
+     "CTP": [
+      "fast",
+      0.72,
+      12
+     ],
+     "CTP-GBM": [
+      "slow",
+      0.9,
+      8
+     ],
+     "CTP-LR": [
+      "fast",
+      0.84,
+      8
+     ],
+     "CTP-fast": [
+      "fast",
+      0.72,
+      12
+     ],
+     "CTP-noFast": [
+      "slow",
+      0.8,
+      12
+     ],
+     "CTP-noStop": [
+      "slow",
+      5
+     ],
+     "ESC-single": 2,
+     "ESC-team": 2,
+     "Fast-best": 0,
+     "Fast-team": 0,
+     "Gate-AC": 0.85,
+     "SC-single": 5,
+     "SC-team": 3
+    }
+   },
+   "names": [
+    "SC-single",
+    "AC-single",
+    "ESC-single",
+    "SC-team",
+    "AC-team",
+    "ESC-team",
+    "Fast-best",
+    "Fast-team",
+    "Gate-AC",
+    "CTP",
+    "CTP-fast",
+    "CTP-noFast",
+    "CTP-LR",
+    "CTP-GBM",
+    "CTP-noStop"
+   ],
+   "dev_acc": {
+    "gsm8k": {
+     "AC-single": 0.899,
+     "AC-team": 0.894,
+     "CTP": 0.898,
+     "CTP-GBM": 0.898,
+     "CTP-LR": 0.899,
+     "CTP-fast": 0.874,
+     "CTP-noFast": 0.898,
+     "CTP-noStop": 0.888,
+     "ESC-single": 0.899,
+     "ESC-team": 0.896,
+     "Fast-best": 0.146,
+     "Fast-team": 0.151,
+     "Gate-AC": 0.873,
+     "SC-single": 0.887,
+     "SC-team": 0.886
+    },
+    "arc": {
+     "AC-single": 0.7752293577981652,
+     "AC-team": 0.8268348623853211,
+     "CTP": 0.8600917431192661,
+     "CTP-GBM": 0.8577981651376146,
+     "CTP-LR": 0.841743119266055,
+     "CTP-fast": 0.8600917431192661,
+     "CTP-noFast": 0.8302752293577982,
+     "CTP-noStop": 0.8394495412844036,
+     "ESC-single": 0.7740825688073395,
+     "ESC-team": 0.8176605504587156,
+     "Fast-best": 0.8211009174311926,
+     "Fast-team": 0.8142201834862385,
+     "Gate-AC": 0.8256880733944955,
+     "SC-single": 0.7740825688073395,
+     "SC-team": 0.8107798165137615
+    },
+    "mmlu": {
+     "AC-single": 0.608,
+     "AC-team": 0.648,
+     "CTP": 0.658,
+     "CTP-GBM": 0.651,
+     "CTP-LR": 0.657,
+     "CTP-fast": 0.658,
+     "CTP-noFast": 0.648,
+     "CTP-noStop": 0.642,
+     "ESC-single": 0.606,
+     "ESC-team": 0.643,
+     "Fast-best": 0.598,
+     "Fast-team": 0.608,
+     "Gate-AC": 0.642,
+     "SC-single": 0.605,
+     "SC-team": 0.632
+    }
+   },
+   "dev_cost": {
+    "gsm8k": {
+     "AC-single": 1897.268,
+     "AC-team": 1238.605,
+     "CTP": 1186.728,
+     "CTP-GBM": 1418.396,
+     "CTP-LR": 1982.594,
+     "CTP-fast": 2035.582,
+     "CTP-noFast": 1186.728,
+     "CTP-noStop": 1771.59,
+     "ESC-single": 1916.999,
+     "ESC-team": 1270.804,
+     "Fast-best": 117.854,
+     "Fast-team": 328.733,
+     "Gate-AC": 1515.534,
+     "SC-single": 2011.937,
+     "SC-team": 1771.59
+    },
+    "arc": {
+     "AC-single": 701.2327981651376,
+     "AC-team": 1769.9701834862385,
+     "CTP": 1194.2454128440368,
+     "CTP-GBM": 763.8876146788991,
+     "CTP-LR": 1603.2626146788991,
+     "CTP-fast": 1194.2454128440368,
+     "CTP-noFast": 1724.6525229357799,
+     "CTP-noStop": 1509.9449541284403,
+     "ESC-single": 1080.5894495412845,
+     "ESC-team": 1056.1525229357799,
+     "Fast-best": 118.09747706422019,
+     "Fast-team": 319.7144495412844,
+     "Gate-AC": 1244.7121559633028,
+     "SC-single": 1763.7786697247707,
+     "SC-team": 896.1158256880734
+    },
+    "mmlu": {
+     "AC-single": 1149.858,
+     "AC-team": 2166.604,
+     "CTP": 2221.477,
+     "CTP-GBM": 2255.404,
+     "CTP-LR": 2192.243,
+     "CTP-fast": 2221.477,
+     "CTP-noFast": 2318.515,
+     "CTP-noStop": 1906.826,
+     "ESC-single": 1103.644,
+     "ESC-team": 1880.226,
+     "Fast-best": 160.908,
+     "Fast-team": 447.828,
+     "Gate-AC": 2009.486,
+     "SC-single": 1913.074,
+     "SC-team": 1167.597
+    }
+   },
+   "pooled_dev": {
+    "SC-single": 0.7553608562691131,
+    "AC-single": 0.7607431192660551,
+    "ESC-single": 0.7596941896024464,
+    "SC-team": 0.7762599388379204,
+    "AC-team": 0.789611620795107,
+    "ESC-team": 0.7855535168195719,
+    "Fast-best": 0.5217003058103975,
+    "Fast-team": 0.5244067278287462,
+    "Gate-AC": 0.7802293577981652,
+    "CTP": 0.8053639143730886,
+    "CTP-fast": 0.7973639143730886,
+    "CTP-noFast": 0.7920917431192661,
+    "CTP-LR": 0.7992477064220184,
+    "CTP-GBM": 0.8022660550458717,
+    "CTP-noStop": 0.7898165137614678
+   },
+   "strongest": "AC-team"
+  }
+ },
+ "fits": {
+  "avg/fast": {
+   "clf": "avg",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": false
+  },
+  "avg/slow": {
+   "clf": "avg",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": true
+  },
+  "lr/fast": {
+   "clf": "lr",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": false
+  },
+  "lr/slow": {
+   "clf": "lr",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": true
+  },
+  "gbm/fast": {
+   "clf": "gbm",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": false
+  },
+  "gbm/slow": {
+   "clf": "gbm",
+   "feat": "ext",
+   "leaf": 100,
+   "nofast": true
+  }
+ },
+ "variants": [
+  "CTP-fast",
+  "CTP-noFast",
+  "CTP-LR",
+  "CTP-GBM"
+ ],
+ "taus": [
+  0.4,
+  0.42,
+  0.44,
+  0.46,
+  0.48,
+  0.5,
+  0.52,
+  0.54,
+  0.56,
+  0.58,
+  0.6,
+  0.62,
+  0.64,
+  0.66,
+  0.68,
+  0.7,
+  0.72,
+  0.74,
+  0.76,
+  0.78,
+  0.8,
+  0.82,
+  0.84,
+  0.86,
+  0.88,
+  0.9,
+  0.92,
+  0.94,
+  0.96,
+  0.98,
+  0.99,
+  0.995,
+  1.01
+ ],
+ "tmax": [
+  2,
+  3,
+  4,
+  6,
+  8,
+  12
+ ],
+ "act": [
+  0.5,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.93,
+  0.95,
+  0.97,
+  0.99
+ ],
+ "primary": [
+  2,
+  4
+ ]
+}

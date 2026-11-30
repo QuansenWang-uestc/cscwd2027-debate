@@ -1,0 +1,18 @@
+arc F1 13 s
+arc S 18 s
+arc V3F 26 s
+arc V3S 32 s
+arc F1c 44 s
+arc Sc 52 s
+mmlu F1 66 s
+mmlu S 72 s
+mmlu V3F 79 s
+mmlu V3S 84 s
+mmlu F1c 97 s
+mmlu Sc 105 s
+B=2 CTP4 80.10 | Best-base+ 79.27 [0.83, 0.1, 1.55] | closest FCC 79.27 [0.83, 0.1, 1.55]
+B=3 CTP4 80.50 | Best-base+ 79.35 [1.15, 0.38, 1.93] | closest FCC 79.35 [1.15, 0.38, 1.93]
+B=4 CTP4 80.90 | Best-base+ 79.35 [1.55, 0.78, 2.33] | closest FCC 79.35 [1.55, 0.78, 2.33]
+B=6 CTP4 80.88 | Best-base+ 79.22 [1.65, 0.85, 2.45] | closest FCC 79.35 [1.52, 0.73, 2.33]
+wrote /home/zyc/auto/research/2026-11-19_cscwd27_debate/results/v4/teamb_post 118 s
+EXIT 0

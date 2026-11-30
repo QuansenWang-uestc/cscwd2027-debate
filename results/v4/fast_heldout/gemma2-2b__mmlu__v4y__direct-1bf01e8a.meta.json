@@ -1,0 +1,21 @@
+{
+ "config": {
+  "fast_version": "f1",
+  "gpu_mem": 0.29,
+  "max_model_len": 4096,
+  "prefix_mc": "The answer is (",
+  "prefix_num": "The answer is",
+  "suffix_num": ".",
+  "num_max_tokens": 24
+ },
+ "hash": "1bf01e8a",
+ "model": "gemma2-2b",
+ "dataset": "mmlu",
+ "split": "v4y",
+ "mode": "direct",
+ "n": 800,
+ "t_load": 18.33042073249817,
+ "total_s": 2.626723289489746,
+ "vllm": "0.34.0",
+ "finished": "2026-11-29 23:26:08"
+}

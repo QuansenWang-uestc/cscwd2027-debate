@@ -11,6 +11,7 @@ MODELS = {
     'qwen3-1.7b': 'Qwen/Qwen3-1.7B',
     'smollm3-3b': 'HuggingFaceTB/SmolLM3-3B',
     'qwen25-0.5b': 'Qwen/Qwen2.5-0.5B-Instruct',
+    'phi35-mini': 'microsoft/Phi-3.5-mini-instruct',   # tried as a team-B candidate; not used (SmolLM3-3B was used instead)
 }
 
 def load_split(dataset, split):

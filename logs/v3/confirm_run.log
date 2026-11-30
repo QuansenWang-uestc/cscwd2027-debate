@@ -1,0 +1,9 @@
+hash checks passed
+gsm8k n 800
+arc n 800
+mmlu n 800
+B=2 CTP 81.33 | best-per-task {'gsm8k': 'AC-team', 'arc': 'Fast-best', 'mmlu': 'Fast-team'} 79.79: +1.54 [+0.58, +2.50] | AC-team 76.12: +5.21 [+3.92, +6.50] | cost CTP 1.48 best 0.91
+B=3 CTP 83.42 | best-per-task {'gsm8k': 'SC-team', 'arc': 'Fast-best', 'mmlu': 'SC-team'} 80.21: +3.21 [+2.08, +4.33] | SC-team 79.54: +3.88 [+2.67, +5.08] | cost CTP 2.61 best 2.13
+B=4 CTP 82.96 | best-per-task {'gsm8k': 'ESC-team', 'arc': 'Gate-AC', 'mmlu': 'SC-team'} 81.17: +1.79 [+0.71, +2.88] | AC-team 80.04: +2.92 [+1.67, +4.17] | cost CTP 3.42 best 3.25
+B=6 CTP 83.08 | best-per-task {'gsm8k': 'AC-single', 'arc': 'AC-team', 'mmlu': 'AC-team'} 82.71: +0.38 [-0.75, +1.46] | AC-team 82.21: +0.88 [-0.21, +1.92] | cost CTP 4.18 best 5.48
+CRITERION MET

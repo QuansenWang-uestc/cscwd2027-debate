@@ -1,0 +1,42 @@
+{
+ "seed": 20261129,
+ "n_per_benchmark": 800,
+ "n_used_rows": 7572,
+ "benchmarks": {
+  "gsm8k": {
+   "source": "GSM8K train",
+   "source_rows": 7473,
+   "excluded_used": 1100,
+   "excluded_dupes": 0,
+   "pool": 6373,
+   "n": 800,
+   "seed": 20261129,
+   "ids_sha256": "a4bd76d59c9c45dd2af8333be621e168049ac2e273a812fea384a227725c39be",
+   "file_sha256": "22122099512e4e874175829eeed8e3ee2a1c2f077882df5a682b665d95892b42"
+  },
+  "arc": {
+   "source": "ARC-Easy test",
+   "source_rows": 2376,
+   "excluded_used": 0,
+   "excluded_dupes": 0,
+   "pool": 2376,
+   "n": 800,
+   "seed": 20261130,
+   "ids_sha256": "437d0e398608b8e2f885fcc2f33428dde86eced1becb8ba29fc393bd0d909b08",
+   "file_sha256": "17cc805adecc99a3eecac7f41cc00585adbc3f13d620db07737de1b249580939"
+  },
+  "mmlu": {
+   "source": "MMLU test",
+   "source_rows": 14042,
+   "excluded_used": 2124,
+   "excluded_dupes": 88,
+   "pool": 11830,
+   "n": 800,
+   "seed": 20261131,
+   "ids_sha256": "20d02f8f005096d5cacdd5a50ac8e2918e7db4b93898cc297585decf59bd0255",
+   "file_sha256": "f9820e6755fbaf1faf19878a3a4150d55e528d3e1545d81b51f51a0afadf2c97"
+  }
+ },
+ "sealed_labels_sha256": "7a3c898d607066b3cc1e335d919178e86277e5e4d2f4b3fcd1fb40b60d69b67b",
+ "created": "2026-11-29 14:48:16 CST"
+}
